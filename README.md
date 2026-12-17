@@ -9,7 +9,7 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 - [ ] Phase 3: AI, Tools, Learn, Creative content
 - [ ] Phase 4: Supabase prompt library
 - [ ] Phase 5: PWA
-- [ ] Phase 6: GitHub Pages deployment
+- [x] Phase 6 (early): GitHub Pages, deployed from `main` (Settings > Pages > Deploy from branch)
 
 ## Run locally
 No build step. From the repo folder:
