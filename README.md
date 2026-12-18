@@ -7,7 +7,7 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 - [x] Phase 1: plan
 - [x] Phase 2: layout, navigation, dark/light themes, Home, search
 - [x] Phase 3: tools, AI helpers, Learn, Creative, Profile (below)
-- [ ] Phase 4: Supabase prompt library (prompts currently come from `data/fallback-prompts.json`)
+- [x] Phase 4: Supabase prompt library (read-only, with automatic offline fallback to `data/fallback-prompts.json`)
 - [ ] Phase 5: PWA
 - [x] Hosting: GitHub Pages, deployed from `main` (Settings > Pages > Deploy from branch)
 
@@ -19,6 +19,13 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 **Learn / Creative**: curated free external resources in six categories each, from `data/learn.json` and `data/creative.json`. AIO does not host courses or issue certificates.
 
 **Profile**: theme, optional name, saved items, privacy information and a confirmed "clear local data" action. Everything is stored in this browser only.
+
+## Supabase prompt library (Phase 4)
+- Settings live in `js/config.js`: `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Only the public *publishable* key goes there; the code refuses `sb_secret_...` and `service_role` keys.
+- The Prompt library reads `public.prompts` with one read-only `GET /rest/v1/prompts?select=id,title,category,prompt_text,description` (native `fetch`, 8 s timeout). Nothing is ever written.
+- If Supabase is not configured, unreachable, times out, rejects the key or returns bad data, the library automatically shows the offline copy and says so ("Offline copy"). A live result shows "Live from Supabase". An empty table is reported as empty, never replaced silently with fake live data.
+- `supabase/seed-prompts.sql` fills an empty table with the 24 starter prompts (run it once in the Supabase SQL Editor). `supabase/verify-security.sql` has read-only checks for RLS and policies. No schema or policy changes are made by this repo.
+- `node scripts/check-supabase.mjs` (or the **Check Supabase connection** workflow) tests the live connection read-only.
 
 ## Editing resources
 Add or change links in `data/learn.json` / `data/creative.json`. The **Check external links** workflow (Actions tab) tests every URL. You can also run `node scripts/check-links.mjs`.

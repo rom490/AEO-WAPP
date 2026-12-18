@@ -1,4 +1,4 @@
-import { loadPrompts } from "../prompts-source.js";
+import { loadPrompts, loadFallback } from "../prompts-source.js";
 import { esc } from "../util.js";
 import { crumbs, saveBtn, copyWithToast } from "../ui.js";
 
@@ -14,7 +14,27 @@ export async function promptsPage(root) {
     body.innerHTML = `<div class="msg err">Could not load prompts. ${esc(e.message)}</div><p class="pad-t"><button class="btn" id="retry" type="button">Try again</button></p>`;
     body.querySelector("#retry").addEventListener("click", () => promptsPage(root)); return;
   }
-  root.querySelector("#note").insertAdjacentHTML("beforeend", `<p>You are seeing the ${esc(data.source)} prompt set. The online prompt database is not connected yet.</p>`);
+  const status = root.querySelector("#note");
+  const again = `<button type="button" class="btn" id="again">Try live again</button>`;
+  if (data.source === "supabase" && data.empty) {
+    status.insertAdjacentHTML("beforeend", `<p><b>Connected to the online library, but it has no prompts yet.</b></p>`);
+    body.innerHTML = `<div class="notice"><p>Nothing to show here yet. Prompts you add to the database will appear automatically.</p>
+      <div class="row pad-t"><button type="button" class="btn primary" id="useoffline">Show the built-in prompts instead</button>${again}</div></div>`;
+    body.querySelector("#again").addEventListener("click", () => promptsPage(root));
+    body.querySelector("#useoffline").addEventListener("click", async () => {
+      try { await showList({ source: "offline", prompts: await loadFallback(), reason: "empty", message: "The online library is empty." }); }
+      catch (e) { body.innerHTML = `<div class="msg err">Could not load prompts. ${esc(e.message)}</div>`; }
+    });
+    return;
+  }
+  await showList(data);
+
+  async function showList(data) {
+  status.querySelectorAll("[data-status]").forEach((n) => n.remove());
+  status.insertAdjacentHTML("beforeend", data.source === "supabase"
+    ? `<p data-status="live"><b>● Live from Supabase</b> · ${data.prompts.length} prompt${data.prompts.length === 1 ? "" : "s"} from the online library.</p>`
+    : `<p data-status="offline"><b>Offline copy</b> · ${esc(data.message || "Showing the built-in prompts.")} ${data.reason && data.reason !== "not-configured" ? again : ""}</p>`);
+  status.querySelector("#again")?.addEventListener("click", () => promptsPage(root));
   const cats = [...new Set(data.prompts.map((p) => p.category))].sort();
   let cat = "All", q = "";
   body.innerHTML = `
@@ -44,4 +64,5 @@ export async function promptsPage(root) {
     const mo = e.target.closest("[data-more]"); if (mo) { const t = mo.closest(".item").querySelector("[data-t]"); const o = t.classList.toggle("open"); mo.textContent = o ? "Show less" : "Show full"; }
   });
   draw();
+  }
 }

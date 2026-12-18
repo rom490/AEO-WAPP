@@ -20,7 +20,7 @@ export function profile(root) {
             : `<p>Nothing saved yet. Use the Save button on any tool, prompt or resource.</p>`}</section>
         <section class="panel" aria-labelledby="p-priv"><h2 id="p-priv">Privacy</h2>
           <p>AIO has no accounts, no ads and no analytics. Text you type into the tools is processed in your browser and is never uploaded.</p>
-          <p>Your browser stores three small items on this device: your theme, your saved items and your optional name. External links go to third-party sites that have their own privacy practices.</p></section>
+          <p>Your browser stores three small items on this device: your theme, your saved items and your optional name. The Prompt library asks the project's Supabase database for the list of prompts (public data); your text and saved items are never sent. External links go to third-party sites that have their own privacy practices.</p></section>
         <section class="panel" aria-labelledby="p-clear"><h2 id="p-clear">Clear local data</h2>
           <p>Removes your saved items, name and theme choice from this browser.</p>
           <div id="clear-zone"><button type="button" class="btn danger" id="clear">Clear local data…</button></div></section>

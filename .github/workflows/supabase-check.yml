@@ -1,0 +1,15 @@
+name: Check Supabase connection
+on:
+  workflow_dispatch:
+  push:
+    paths: ["js/config.js", "js/prompts-source.js", "scripts/check-supabase.mjs"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/check-supabase.mjs
