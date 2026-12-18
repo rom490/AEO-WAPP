@@ -31,9 +31,14 @@ export async function hubPage(root, kind, catId) {
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: c.label, href: `#/${kind}` }, cat.title)}
     <header class="hero"><h1>${esc(cat.title)}</h1><p>${esc(cat.desc)}</p></header>
     <div class="notice info"><p>${esc(c.note)}</p></div>
-    <div class="stack pad-t">${cat.items.map((i) => `
-      <article class="item"><div class="meta"><span class="badge live">${esc(i.kind)}</span><span class="dom">${esc(host(i.url))} · external link</span></div>
+    <div class="stack pad-t">${cat.items.map((i) => {
+      const links = i.links && i.links.length ? i.links : [{ label: "Open site", url: i.url }];
+      const multi = links.length > 1;
+      const hosts = [...new Set(links.map((l) => host(l.url)))].join(" · ");
+      return `
+      <article class="item"><div class="meta"><span class="badge live">${esc(i.kind)}</span><span class="dom">${esc(hosts)} · external link${multi ? "s" : ""}</span></div>
         <h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>
-        <div class="row"><a class="btn primary" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Open site <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
-        ${saveBtn({ id: "res:" + i.url, title: i.title, url: i.url, kind: c.label })}</div></article>`).join("")}</div>`;
+        <div class="row">${links.map((l, n) => `<a class="btn${n === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${multi ? esc(l.label) : "Open site"} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`).join("")}
+        ${saveBtn({ id: "res:" + i.url, title: i.title, url: i.url, kind: c.label })}</div></article>`;
+    }).join("")}</div>`;
 }

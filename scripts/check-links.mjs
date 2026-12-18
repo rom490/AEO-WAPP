@@ -2,7 +2,7 @@
 // Run locally:  node scripts/check-links.mjs   (Node 18+)
 import { readFileSync } from "node:fs";
 const files = ["data/learn.json", "data/creative.json"];
-const urls = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")).categories.flatMap((c) => c.items.map((i) => ({ title: i.title, url: i.url }))));
+const urls = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")).categories.flatMap((c) => c.items.flatMap((i) => [{ title: i.title, url: i.url }, ...(i.links || []).filter((l) => l.url !== i.url).map((l) => ({ title: i.title + " / " + l.label, url: l.url }))])));
 const UA = "Mozilla/5.0 (compatible; AIO-link-check/1.0; +https://github.com/rom490/AEO-WAPP)";
 async function check({ url }) {
   for (const method of ["HEAD", "GET"]) {

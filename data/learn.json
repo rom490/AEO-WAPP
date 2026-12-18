@@ -6,21 +6,9 @@
    "desc": "Learn to code with free, hands-on courses.",
    "items": [
     {
-     "title": "freeCodeCamp",
-     "url": "https://www.freecodecamp.org/",
-     "desc": "Free interactive lessons and projects covering web development, Python and more.",
-     "kind": "Course"
-    },
-    {
      "title": "CS50x (Harvard)",
      "url": "https://cs50.harvard.edu/x/",
      "desc": "Harvard's introduction to computer science. Free to take; certificates are a separate, optional offer.",
-     "kind": "Course"
-    },
-    {
-     "title": "The Odin Project",
-     "url": "https://www.theodinproject.com/",
-     "desc": "A free, project-based full-stack web development curriculum.",
      "kind": "Course"
     },
     {
@@ -30,16 +18,22 @@
      "kind": "Docs"
     },
     {
-     "title": "javascript.info",
-     "url": "https://javascript.info/",
-     "desc": "The Modern JavaScript Tutorial, from basics to advanced topics.",
-     "kind": "Tutorial"
-    },
-    {
      "title": "Exercism",
      "url": "https://exercism.org/",
      "desc": "Free coding exercises with optional mentor feedback in dozens of languages.",
      "kind": "Practice"
+    },
+    {
+     "title": "GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/",
+     "desc": "Articles, tutorials and practice problems on data structures, algorithms and many languages.",
+     "kind": "Tutorial"
+    },
+    {
+     "title": "Programiz",
+     "url": "https://www.programiz.com/",
+     "desc": "Beginner-friendly tutorials and examples for Python, C, C++, Java and more.",
+     "kind": "Tutorial"
     }
    ]
   },
@@ -49,9 +43,9 @@
    "desc": "Understand threats and practise defence legally.",
    "items": [
     {
-     "title": "OWASP Top 10",
-     "url": "https://owasp.org/www-project-top-ten/",
-     "desc": "The standard awareness document for the most critical web application risks.",
+     "title": "OWASP",
+     "url": "https://owasp.org/",
+     "desc": "The open community behind the OWASP Top 10, cheat sheets and free web security projects.",
      "kind": "Reference"
     },
     {
@@ -67,22 +61,16 @@
      "kind": "Practice"
     },
     {
-     "title": "OverTheWire Wargames",
-     "url": "https://overthewire.org/wargames/",
-     "desc": "Free wargames that teach security concepts through puzzles.",
-     "kind": "Practice"
-    },
-    {
      "title": "Hack The Box Academy",
      "url": "https://academy.hackthebox.com/",
      "desc": "Cybersecurity modules; some content is free, some is paid.",
      "kind": "Course"
     },
     {
-     "title": "NIST Cybersecurity Framework",
-     "url": "https://www.nist.gov/cyberframework",
-     "desc": "The US framework for managing cybersecurity risk.",
-     "kind": "Reference"
+     "title": "picoCTF",
+     "url": "https://picoctf.org/",
+     "desc": "A free beginner-friendly capture-the-flag platform from Carnegie Mellon University.",
+     "kind": "Practice"
     }
    ]
   },
@@ -92,40 +80,34 @@
    "desc": "HTML, CSS, JavaScript and the modern web.",
    "items": [
     {
-     "title": "MDN Learn Web Development",
-     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
-     "desc": "Mozilla's structured guide to HTML, CSS and JavaScript.",
+     "title": "MDN Web Docs",
+     "url": "https://developer.mozilla.org/",
+     "desc": "The reference and learning hub for HTML, CSS and JavaScript from Mozilla.",
      "kind": "Docs"
     },
     {
-     "title": "web.dev Learn",
-     "url": "https://web.dev/learn",
-     "desc": "Google's free courses on CSS, accessibility, performance and more.",
+     "title": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/",
+     "desc": "Free interactive lessons and projects covering web development, Python and more.",
      "kind": "Course"
     },
     {
-     "title": "Flexbox Froggy",
-     "url": "https://flexboxfroggy.com/",
-     "desc": "A game that teaches CSS flexbox.",
-     "kind": "Game"
+     "title": "W3Schools",
+     "url": "https://www.w3schools.com/",
+     "desc": "Short tutorials with try-it-yourself examples for HTML, CSS, JavaScript and more.",
+     "kind": "Tutorial"
     },
     {
-     "title": "Frontend Mentor",
-     "url": "https://www.frontendmentor.io/",
-     "desc": "Real-world front-end challenges. Free challenges plus paid options.",
-     "kind": "Practice"
+     "title": "The Odin Project",
+     "url": "https://www.theodinproject.com/",
+     "desc": "A free, project-based full-stack web development curriculum.",
+     "kind": "Course"
     },
     {
-     "title": "Can I use",
-     "url": "https://caniuse.com/",
-     "desc": "Browser support tables for web technologies.",
-     "kind": "Reference"
-    },
-    {
-     "title": "roadmap.sh Frontend",
-     "url": "https://roadmap.sh/frontend",
-     "desc": "A visual path of what to learn for front-end development.",
-     "kind": "Roadmap"
+     "title": "JavaScript.info",
+     "url": "https://javascript.info/",
+     "desc": "The Modern JavaScript Tutorial, from basics to advanced topics.",
+     "kind": "Tutorial"
     }
    ]
   },
@@ -141,22 +123,16 @@
      "kind": "Course"
     },
     {
-     "title": "Google Skills (Cloud Skills Boost)",
-     "url": "https://www.skills.google/",
-     "desc": "Hands-on labs and courses; some free, some paid.",
-     "kind": "Course"
-    },
-    {
      "title": "AWS Skill Builder",
      "url": "https://skillbuilder.aws/",
      "desc": "Amazon's training portal with free digital courses and paid subscriptions.",
      "kind": "Course"
     },
     {
-     "title": "Docker: Get started",
-     "url": "https://docs.docker.com/get-started/",
-     "desc": "Official introduction to containers with Docker.",
-     "kind": "Docs"
+     "title": "Google Cloud Skills Boost",
+     "url": "https://www.cloudskillsboost.google/",
+     "desc": "Hands-on labs and courses for Google Cloud; some free, some paid.",
+     "kind": "Course"
     },
     {
      "title": "Kubernetes Basics",
@@ -165,10 +141,10 @@
      "kind": "Tutorial"
     },
     {
-     "title": "roadmap.sh DevOps",
-     "url": "https://roadmap.sh/devops",
-     "desc": "A visual path for learning DevOps.",
-     "kind": "Roadmap"
+     "title": "IBM SkillsBuild",
+     "url": "https://skillsbuild.org/",
+     "desc": "Free learning paths covering cloud, cybersecurity, data and AI.",
+     "kind": "Course"
     }
    ]
   },
@@ -184,34 +160,58 @@
      "kind": "Course"
     },
     {
-     "title": "Blender Tutorials",
-     "url": "https://www.blender.org/support/tutorials/",
-     "desc": "Official learning resources for the free 3D suite.",
-     "kind": "Tutorial"
+     "title": "Blender",
+     "url": "https://www.blender.org/",
+     "desc": "Free 3D creation suite. Start with the official tutorials: interface basics, modelling, animation and rendering.",
+     "kind": "Tool + Tutorials",
+     "links": [
+      {
+       "label": "Blender home",
+       "url": "https://www.blender.org/"
+      },
+      {
+       "label": "Official tutorials",
+       "url": "https://www.blender.org/support/tutorials/"
+      }
+     ]
     },
     {
-     "title": "DaVinci Resolve Training",
+     "title": "CapCut + VN Video Editor",
+     "url": "https://www.capcut.com/resource/capcut-tutorial-for-beginners",
+     "desc": "Two popular free mobile and desktop editors. Learn the timeline, cuts, transitions, text, effects and exporting.",
+     "kind": "Tutorial",
+     "links": [
+      {
+       "label": "CapCut beginner tutorial",
+       "url": "https://www.capcut.com/resource/capcut-tutorial-for-beginners"
+      },
+      {
+       "label": "VN editing 101",
+       "url": "https://vlognow.me/help/getting-started/editing-101/"
+      }
+     ]
+    },
+    {
+     "title": "DaVinci Resolve",
      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
      "desc": "Official training for the free video editor and colour grader.",
      "kind": "Course"
     },
     {
-     "title": "Butterick's Practical Typography",
-     "url": "https://practicaltypography.com/",
-     "desc": "A free online book on professional typography.",
-     "kind": "Book"
-    },
-    {
-     "title": "Laws of UX",
-     "url": "https://lawsofux.com/",
-     "desc": "Psychology principles every designer should know.",
-     "kind": "Reference"
-    },
-    {
-     "title": "Refactoring UI",
-     "url": "https://www.refactoringui.com/",
-     "desc": "Design tips for developers. The site includes free samples; the book is paid.",
-     "kind": "Book"
+     "title": "After Effects + Alight Motion",
+     "url": "https://helpx.adobe.com/after-effects/tutorials.html",
+     "desc": "Learn keyframes, text animation, effects and exporting: Adobe's official tutorials, and Alight Motion's getting-started guide.",
+     "kind": "Tutorial",
+     "links": [
+      {
+       "label": "After Effects tutorials",
+       "url": "https://helpx.adobe.com/after-effects/tutorials.html"
+      },
+      {
+       "label": "Alight Motion: getting started",
+       "url": "https://support.alightmotion.com/hc/en-us/sections/10536790664721-Getting-Started"
+      }
+     ]
     }
    ]
   },
@@ -233,28 +233,22 @@
      "kind": "Course"
     },
     {
-     "title": "Teach Yourself Computer Science",
-     "url": "https://teachyourselfcs.com/",
-     "desc": "A curated self-study guide to core CS topics.",
+     "title": "Cisco Skills for All",
+     "url": "https://skillsforall.com/",
+     "desc": "Free Cisco courses on networking, cybersecurity and IT basics.",
+     "kind": "Course"
+    },
+    {
+     "title": "Cloudflare Learning Center",
+     "url": "https://www.cloudflare.com/learning/",
+     "desc": "Plain-language explainers on how the internet, security and networking work.",
      "kind": "Guide"
     },
     {
-     "title": "roadmap.sh",
-     "url": "https://roadmap.sh/",
-     "desc": "Developer roadmaps for many tech paths.",
-     "kind": "Roadmap"
-    },
-    {
-     "title": "Crash Course Computer Science",
-     "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo",
-     "desc": "A video series on how computers work.",
-     "kind": "Video"
-    },
-    {
-     "title": "How the Web Works (MDN)",
-     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
-     "desc": "A short plain-language explainer on browsers, servers and requests.",
-     "kind": "Docs"
+     "title": "HowStuffWorks",
+     "url": "https://www.howstuffworks.com/",
+     "desc": "Easy explanations of how technology and the world around us work.",
+     "kind": "Guide"
     }
    ]
   }
