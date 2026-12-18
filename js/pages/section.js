@@ -11,5 +11,6 @@ export function section(root, id) {
   root.innerHTML = `
     <p class="crumbs"><a href="#/">Home</a> / ${esc(s.title)}</p>
     <header class="hero"><span class="eyebrow">${icon(s.icon)}</span><h1>${esc(s.title)}</h1><p>${esc(s.blurb)}</p></header>
+    ${id === "ai" ? `<div class="notice info"><p><b>No live AI model.</b> These are offline helpers that run in your browser. AIO does not connect to any AI service.</p></div><div class="pad-t"></div>` : ""}
     ${cards ? `<div class="grid">${cards}</div>` : `<div class="notice"><p>This section is being built in the next phase. Nothing is faked here: it will appear as soon as it works.</p></div>`}`;
 }

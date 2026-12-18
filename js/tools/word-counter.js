@@ -1,14 +1,13 @@
+import { toolPage } from "../ui.js";
+
 export function wordCounter(root) {
-  root.innerHTML = `
-    <p class="crumbs"><a href="#/">Home</a> / <a href="#/tools">Tools</a> / Word counter</p>
-    <header class="hero"><h1>Word &amp; character counter</h1><p>Paste or type text. Everything is counted in your browser. Nothing is uploaded.</p></header>
-    <div class="panel">
+  const body = toolPage(root, { id: "word-counter", title: "Word & character counter", desc: "Paste or type text. Everything is counted in your browser. Nothing is uploaded." });
+  body.innerHTML = `
       <label class="sr" for="txt">Your text</label>
       <textarea class="field" id="txt" placeholder="Start typing or paste text here" spellcheck="false"></textarea>
       <div class="stats" id="stats" aria-live="polite"></div>
-      <div><button class="btn" id="clear" type="button">Clear</button></div>
-    </div>`;
-  const txt = root.querySelector("#txt"), stats = root.querySelector("#stats");
+      <div><button class="btn" id="clear" type="button">Clear</button></div>`;
+  const txt = body.querySelector("#txt"), stats = body.querySelector("#stats");
   const render = () => {
     const t = txt.value;
     const words = (t.trim().match(/\S+/g) || []).length;
@@ -20,6 +19,6 @@ export function wordCounter(root) {
     stats.innerHTML = cells.map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
   };
   txt.addEventListener("input", render);
-  root.querySelector("#clear").addEventListener("click", () => { txt.value = ""; render(); txt.focus(); });
+  body.querySelector("#clear").addEventListener("click", () => { txt.value = ""; render(); txt.focus(); });
   render();
 }

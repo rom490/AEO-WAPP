@@ -1,0 +1,262 @@
+{
+ "categories": [
+  {
+   "id": "graphic-design",
+   "title": "Graphic Design",
+   "desc": "Free tools for logos, layouts and illustration.",
+   "items": [
+    {
+     "title": "Figma",
+     "url": "https://www.figma.com/",
+     "desc": "Collaborative interface design. Free plan available, paid plans too.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Penpot",
+     "url": "https://penpot.app/",
+     "desc": "Open-source design and prototyping tool.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Canva",
+     "url": "https://www.canva.com/",
+     "desc": "Easy templates for social posts and documents. Free plan with paid extras.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Inkscape",
+     "url": "https://inkscape.org/",
+     "desc": "Free, open-source vector graphics editor.",
+     "kind": "Tool"
+    },
+    {
+     "title": "GIMP",
+     "url": "https://www.gimp.org/",
+     "desc": "Free, open-source image editor.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Krita",
+     "url": "https://krita.org/",
+     "desc": "Free, open-source painting and illustration software.",
+     "kind": "Tool"
+    }
+   ]
+  },
+  {
+   "id": "typography",
+   "title": "Typography",
+   "desc": "Typefaces, pairings and type knowledge.",
+   "items": [
+    {
+     "title": "Google Fonts",
+     "url": "https://fonts.google.com/",
+     "desc": "Open-source fonts, free for personal and commercial use.",
+     "kind": "Fonts"
+    },
+    {
+     "title": "Fontshare",
+     "url": "https://www.fontshare.com/",
+     "desc": "Quality fonts free for personal and commercial use.",
+     "kind": "Fonts"
+    },
+    {
+     "title": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "desc": "An archive of typography in real designs.",
+     "kind": "Inspiration"
+    },
+    {
+     "title": "Typewolf",
+     "url": "https://www.typewolf.com/",
+     "desc": "Font pairings and web typography inspiration.",
+     "kind": "Inspiration"
+    },
+    {
+     "title": "Practical Typography",
+     "url": "https://practicaltypography.com/",
+     "desc": "A free online book on typography.",
+     "kind": "Book"
+    },
+    {
+     "title": "Variable Fonts",
+     "url": "https://v-fonts.com/",
+     "desc": "A catalogue to test variable fonts.",
+     "kind": "Tool"
+    }
+   ]
+  },
+  {
+   "id": "colour",
+   "title": "Colour Theory",
+   "desc": "Palettes, contrast and colour tools.",
+   "items": [
+    {
+     "title": "Coolors",
+     "url": "https://coolors.co/",
+     "desc": "Fast palette generator. Free plan with paid extras.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Adobe Color",
+     "url": "https://color.adobe.com/",
+     "desc": "Colour wheel and palette explorer.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Color Hunt",
+     "url": "https://colorhunt.co/",
+     "desc": "Community-curated colour palettes.",
+     "kind": "Inspiration"
+    },
+    {
+     "title": "Realtime Colors",
+     "url": "https://www.realtimecolors.com/",
+     "desc": "Preview palettes and fonts on a live site.",
+     "kind": "Tool"
+    },
+    {
+     "title": "WebAIM Contrast Checker",
+     "url": "https://webaim.org/resources/contrastchecker/",
+     "desc": "Check text contrast against accessibility guidelines.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Interaction of Color (overview)",
+     "url": "https://en.wikipedia.org/wiki/Interaction_of_Color",
+     "desc": "Background on Josef Albers' classic colour book.",
+     "kind": "Reference"
+    }
+   ]
+  },
+  {
+   "id": "photography",
+   "title": "Photography",
+   "desc": "Free editors and royalty-free images.",
+   "items": [
+    {
+     "title": "Unsplash",
+     "url": "https://unsplash.com/",
+     "desc": "Free-to-use photos under the Unsplash licence.",
+     "kind": "Images"
+    },
+    {
+     "title": "Pexels",
+     "url": "https://www.pexels.com/",
+     "desc": "Free stock photos and videos under the Pexels licence.",
+     "kind": "Images"
+    },
+    {
+     "title": "Pixabay",
+     "url": "https://pixabay.com/",
+     "desc": "Free images, videos and music under the Pixabay licence.",
+     "kind": "Images"
+    },
+    {
+     "title": "Darktable",
+     "url": "https://www.darktable.org/",
+     "desc": "Free, open-source RAW photo workflow tool.",
+     "kind": "Tool"
+    },
+    {
+     "title": "RawTherapee",
+     "url": "https://www.rawtherapee.com/",
+     "desc": "Free, open-source RAW converter.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Photopea",
+     "url": "https://www.photopea.com/",
+     "desc": "Browser-based image editor, free with ads.",
+     "kind": "Tool"
+    }
+   ]
+  },
+  {
+   "id": "video-editing",
+   "title": "Video Editing",
+   "desc": "Editors and footage for video projects.",
+   "items": [
+    {
+     "title": "DaVinci Resolve",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+     "desc": "Professional editor with a free version.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Kdenlive",
+     "url": "https://kdenlive.org/",
+     "desc": "Free, open-source video editor.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Shotcut",
+     "url": "https://shotcut.org/",
+     "desc": "Free, open-source video editor.",
+     "kind": "Tool"
+    },
+    {
+     "title": "OpenShot",
+     "url": "https://www.openshot.org/",
+     "desc": "Free, open-source video editor.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Pexels Videos",
+     "url": "https://www.pexels.com/videos/",
+     "desc": "Free stock video clips.",
+     "kind": "Footage"
+    },
+    {
+     "title": "Mixkit",
+     "url": "https://mixkit.co/",
+     "desc": "Free video clips, music and sound effects.",
+     "kind": "Footage"
+    }
+   ]
+  },
+  {
+   "id": "free-resources",
+   "title": "Free Creative Resources",
+   "desc": "Icons, 3D, sound and more under open licences.",
+   "items": [
+    {
+     "title": "Blender",
+     "url": "https://www.blender.org/",
+     "desc": "Free, open-source 3D creation suite.",
+     "kind": "Tool"
+    },
+    {
+     "title": "Poly Haven",
+     "url": "https://polyhaven.com/",
+     "desc": "Free HDRIs, textures and 3D models (CC0).",
+     "kind": "Assets"
+    },
+    {
+     "title": "Lucide Icons",
+     "url": "https://lucide.dev/",
+     "desc": "Open-source icon set.",
+     "kind": "Icons"
+    },
+    {
+     "title": "unDraw",
+     "url": "https://undraw.co/",
+     "desc": "Open-source illustrations.",
+     "kind": "Illustrations"
+    },
+    {
+     "title": "Freesound",
+     "url": "https://freesound.org/",
+     "desc": "Sound effects with Creative Commons licences. Check each licence.",
+     "kind": "Audio"
+    },
+    {
+     "title": "Openverse",
+     "url": "https://openverse.org/",
+     "desc": "Search openly licensed images and audio.",
+     "kind": "Search"
+    }
+   ]
+  }
+ ]
+}

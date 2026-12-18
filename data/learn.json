@@ -1,0 +1,262 @@
+{
+ "categories": [
+  {
+   "id": "programming",
+   "title": "Programming",
+   "desc": "Learn to code with free, hands-on courses.",
+   "items": [
+    {
+     "title": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/",
+     "desc": "Free interactive lessons and projects covering web development, Python and more.",
+     "kind": "Course"
+    },
+    {
+     "title": "CS50x (Harvard)",
+     "url": "https://cs50.harvard.edu/x/",
+     "desc": "Harvard's introduction to computer science. Free to take; certificates are a separate, optional offer.",
+     "kind": "Course"
+    },
+    {
+     "title": "The Odin Project",
+     "url": "https://www.theodinproject.com/",
+     "desc": "A free, project-based full-stack web development curriculum.",
+     "kind": "Course"
+    },
+    {
+     "title": "Python Tutorial",
+     "url": "https://docs.python.org/3/tutorial/",
+     "desc": "The official Python tutorial from python.org.",
+     "kind": "Docs"
+    },
+    {
+     "title": "javascript.info",
+     "url": "https://javascript.info/",
+     "desc": "The Modern JavaScript Tutorial, from basics to advanced topics.",
+     "kind": "Tutorial"
+    },
+    {
+     "title": "Exercism",
+     "url": "https://exercism.org/",
+     "desc": "Free coding exercises with optional mentor feedback in dozens of languages.",
+     "kind": "Practice"
+    }
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "title": "Cybersecurity",
+   "desc": "Understand threats and practise defence legally.",
+   "items": [
+    {
+     "title": "OWASP Top 10",
+     "url": "https://owasp.org/www-project-top-ten/",
+     "desc": "The standard awareness document for the most critical web application risks.",
+     "kind": "Reference"
+    },
+    {
+     "title": "PortSwigger Web Security Academy",
+     "url": "https://portswigger.net/web-security",
+     "desc": "Free learning materials and labs on web vulnerabilities.",
+     "kind": "Course"
+    },
+    {
+     "title": "TryHackMe",
+     "url": "https://tryhackme.com/",
+     "desc": "Guided, browser-based security rooms. Has a free tier and paid plans.",
+     "kind": "Practice"
+    },
+    {
+     "title": "OverTheWire Wargames",
+     "url": "https://overthewire.org/wargames/",
+     "desc": "Free wargames that teach security concepts through puzzles.",
+     "kind": "Practice"
+    },
+    {
+     "title": "Hack The Box Academy",
+     "url": "https://academy.hackthebox.com/",
+     "desc": "Cybersecurity modules; some content is free, some is paid.",
+     "kind": "Course"
+    },
+    {
+     "title": "NIST Cybersecurity Framework",
+     "url": "https://www.nist.gov/cyberframework",
+     "desc": "The US framework for managing cybersecurity risk.",
+     "kind": "Reference"
+    }
+   ]
+  },
+  {
+   "id": "web-development",
+   "title": "Web Development",
+   "desc": "HTML, CSS, JavaScript and the modern web.",
+   "items": [
+    {
+     "title": "MDN Learn Web Development",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+     "desc": "Mozilla's structured guide to HTML, CSS and JavaScript.",
+     "kind": "Docs"
+    },
+    {
+     "title": "web.dev Learn",
+     "url": "https://web.dev/learn",
+     "desc": "Google's free courses on CSS, accessibility, performance and more.",
+     "kind": "Course"
+    },
+    {
+     "title": "Flexbox Froggy",
+     "url": "https://flexboxfroggy.com/",
+     "desc": "A game that teaches CSS flexbox.",
+     "kind": "Game"
+    },
+    {
+     "title": "Frontend Mentor",
+     "url": "https://www.frontendmentor.io/",
+     "desc": "Real-world front-end challenges. Free challenges plus paid options.",
+     "kind": "Practice"
+    },
+    {
+     "title": "Can I use",
+     "url": "https://caniuse.com/",
+     "desc": "Browser support tables for web technologies.",
+     "kind": "Reference"
+    },
+    {
+     "title": "roadmap.sh Frontend",
+     "url": "https://roadmap.sh/frontend",
+     "desc": "A visual path of what to learn for front-end development.",
+     "kind": "Roadmap"
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "title": "Cloud Computing",
+   "desc": "Containers, cloud platforms and infrastructure.",
+   "items": [
+    {
+     "title": "Microsoft Learn",
+     "url": "https://learn.microsoft.com/training/",
+     "desc": "Free self-paced training on Azure and other Microsoft technologies.",
+     "kind": "Course"
+    },
+    {
+     "title": "Google Cloud Skills Boost",
+     "url": "https://www.cloudskillsboost.google/",
+     "desc": "Hands-on labs and courses; some free, some paid.",
+     "kind": "Course"
+    },
+    {
+     "title": "AWS Skill Builder",
+     "url": "https://skillbuilder.aws/",
+     "desc": "Amazon's training portal with free digital courses and paid subscriptions.",
+     "kind": "Course"
+    },
+    {
+     "title": "Docker: Get started",
+     "url": "https://docs.docker.com/get-started/",
+     "desc": "Official introduction to containers with Docker.",
+     "kind": "Docs"
+    },
+    {
+     "title": "Kubernetes Basics",
+     "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+     "desc": "Official interactive tutorial for Kubernetes fundamentals.",
+     "kind": "Tutorial"
+    },
+    {
+     "title": "roadmap.sh DevOps",
+     "url": "https://roadmap.sh/devops",
+     "desc": "A visual path for learning DevOps.",
+     "kind": "Roadmap"
+    }
+   ]
+  },
+  {
+   "id": "creative-skills",
+   "title": "Creative Skills",
+   "desc": "Design, 3D, video and visual storytelling.",
+   "items": [
+    {
+     "title": "Canva Design School",
+     "url": "https://www.canva.com/designschool/",
+     "desc": "Free tutorials and courses on design basics.",
+     "kind": "Course"
+    },
+    {
+     "title": "Blender Tutorials",
+     "url": "https://www.blender.org/support/tutorials/",
+     "desc": "Official learning resources for the free 3D suite.",
+     "kind": "Tutorial"
+    },
+    {
+     "title": "DaVinci Resolve Training",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+     "desc": "Official training for the free video editor and colour grader.",
+     "kind": "Course"
+    },
+    {
+     "title": "Butterick's Practical Typography",
+     "url": "https://practicaltypography.com/",
+     "desc": "A free online book on professional typography.",
+     "kind": "Book"
+    },
+    {
+     "title": "Laws of UX",
+     "url": "https://lawsofux.com/",
+     "desc": "Psychology principles every designer should know.",
+     "kind": "Reference"
+    },
+    {
+     "title": "Refactoring UI",
+     "url": "https://www.refactoringui.com/",
+     "desc": "Design tips for developers. The site includes free samples; the book is paid.",
+     "kind": "Book"
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "title": "Technology",
+   "desc": "How computers, networks and the internet work.",
+   "items": [
+    {
+     "title": "Khan Academy: Computing",
+     "url": "https://www.khanacademy.org/computing",
+     "desc": "Free lessons in computer science and how the internet works.",
+     "kind": "Course"
+    },
+    {
+     "title": "MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/",
+     "desc": "Free course materials from MIT.",
+     "kind": "Course"
+    },
+    {
+     "title": "Teach Yourself Computer Science",
+     "url": "https://teachyourselfcs.com/",
+     "desc": "A curated self-study guide to core CS topics.",
+     "kind": "Guide"
+    },
+    {
+     "title": "roadmap.sh",
+     "url": "https://roadmap.sh/",
+     "desc": "Developer roadmaps for many tech paths.",
+     "kind": "Roadmap"
+    },
+    {
+     "title": "Crash Course Computer Science",
+     "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo",
+     "desc": "A video series on how computers work.",
+     "kind": "Video"
+    },
+    {
+     "title": "How the Web Works (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "desc": "A short plain-language explainer on browsers, servers and requests.",
+     "kind": "Docs"
+    }
+   ]
+  }
+ ]
+}

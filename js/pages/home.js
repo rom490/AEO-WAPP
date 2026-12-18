@@ -1,6 +1,7 @@
 import { SECTIONS, CREATIVE, ITEMS, search } from "../registry.js";
 import { icon } from "../icons.js";
 import { esc } from "../util.js";
+import { store } from "../store.js";
 
 const catCard = (s) => `<a class="card" href="${s.href}"><span class="ico">${icon(s.icon)}</span><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p></a>`;
 const itemCard = (i) => i.ready
@@ -12,7 +13,7 @@ export function home(root) {
   const recent = ITEMS.filter((i) => i.ready).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4);
   root.innerHTML = `
     <section class="hero">
-      <span class="eyebrow">All In One</span>
+      <span class="eyebrow">${store.get("name", "") ? "Welcome, " + esc(store.get("name", "")) : "All In One"}</span>
       <h1>Everything useful.<br>One free place.</h1>
       <p>AI prompts, everyday tools, learning resources and creative resources. No ads, no sign-up, no tracking.</p>
       <form class="search" role="search" id="home-search">

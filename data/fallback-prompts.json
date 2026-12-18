@@ -1,0 +1,170 @@
+[
+ {
+  "id": "f-1",
+  "title": "Rewrite for clarity",
+  "category": "Writing",
+  "description": "Make a draft shorter and easier to read.",
+  "prompt_text": "Rewrite the text below so it is clear, concise and easy to read. Keep the meaning and my voice. Remove filler words and split long sentences.\n\nText:\n[PASTE TEXT]"
+ },
+ {
+  "id": "f-2",
+  "title": "Professional email",
+  "category": "Writing",
+  "description": "Draft a polite, direct email.",
+  "prompt_text": "Write a professional email to [RECIPIENT] about [TOPIC]. Goal: [WHAT YOU WANT THEM TO DO]. Tone: [friendly / formal]. Keep it under 120 words and end with a clear next step."
+ },
+ {
+  "id": "f-3",
+  "title": "Blog post outline",
+  "category": "Writing",
+  "description": "Structure an article before writing it.",
+  "prompt_text": "Create a detailed outline for a blog post titled \"[TITLE]\" for [AUDIENCE]. Include a hook, 5 to 7 sections with key points, and a closing call to action."
+ },
+ {
+  "id": "f-4",
+  "title": "Proofread and explain",
+  "category": "Writing",
+  "description": "Fix mistakes and learn from them.",
+  "prompt_text": "Proofread the text below. Show the corrected version first, then list each change with a one-line reason.\n\nText:\n[PASTE TEXT]"
+ },
+ {
+  "id": "f-5",
+  "title": "Explain this code",
+  "category": "Coding",
+  "description": "Understand unfamiliar code.",
+  "prompt_text": "Explain what the following [LANGUAGE] code does, step by step, as if I am a beginner. Then point out any bugs or risky parts.\n\nCode:\n[PASTE CODE]"
+ },
+ {
+  "id": "f-6",
+  "title": "Debug an error",
+  "category": "Coding",
+  "description": "Find the cause of an error message.",
+  "prompt_text": "I get this error in [LANGUAGE/FRAMEWORK]:\n[ERROR MESSAGE]\n\nRelevant code:\n[CODE]\n\nExplain the most likely cause, then give the smallest fix and why it works."
+ },
+ {
+  "id": "f-7",
+  "title": "Code review",
+  "category": "Coding",
+  "description": "Get a structured review.",
+  "prompt_text": "Review this [LANGUAGE] code for correctness, readability, security and performance. List issues by severity and suggest concrete improvements.\n\n[PASTE CODE]"
+ },
+ {
+  "id": "f-8",
+  "title": "Write unit tests",
+  "category": "Coding",
+  "description": "Cover normal and edge cases.",
+  "prompt_text": "Write unit tests for the function below using [TEST FRAMEWORK]. Cover normal cases, edge cases and invalid input. Explain what each test checks.\n\n[PASTE FUNCTION]"
+ },
+ {
+  "id": "f-9",
+  "title": "Explain like I'm new",
+  "category": "Study",
+  "description": "Plain-language explanations.",
+  "prompt_text": "Explain [TOPIC] to someone new to it. Use simple words, one real-life analogy and a short example. Then give me 3 questions to check my understanding."
+ },
+ {
+  "id": "f-10",
+  "title": "Study plan",
+  "category": "Study",
+  "description": "Turn a goal into a schedule.",
+  "prompt_text": "Create a [NUMBER]-week study plan to learn [SUBJECT]. I can study [HOURS] hours per week. Include weekly goals, practice tasks and a final mini project."
+ },
+ {
+  "id": "f-11",
+  "title": "Quiz me",
+  "category": "Study",
+  "description": "Active recall practice.",
+  "prompt_text": "Quiz me on [TOPIC] with 10 questions that increase in difficulty. Ask one at a time, wait for my answer, then tell me if I am right and explain."
+ },
+ {
+  "id": "f-12",
+  "title": "Summarise lecture notes",
+  "category": "Study",
+  "description": "Condense notes into key points.",
+  "prompt_text": "Turn my notes below into a one-page summary: key ideas, definitions, and 5 likely exam questions with short answers.\n\nNotes:\n[PASTE NOTES]"
+ },
+ {
+  "id": "f-13",
+  "title": "Product description",
+  "category": "Business",
+  "description": "Clear, honest marketing copy.",
+  "prompt_text": "Write a product description for [PRODUCT] aimed at [AUDIENCE]. Include 3 benefits, one short paragraph and a call to action. Do not exaggerate or invent features."
+ },
+ {
+  "id": "f-14",
+  "title": "SWOT analysis",
+  "category": "Business",
+  "description": "Quick strategic overview.",
+  "prompt_text": "Create a SWOT analysis for [BUSINESS/IDEA] in [MARKET]. Give 4 points for each quadrant and finish with 3 recommended next actions."
+ },
+ {
+  "id": "f-15",
+  "title": "Meeting agenda",
+  "category": "Business",
+  "description": "Run shorter, sharper meetings.",
+  "prompt_text": "Create a [DURATION]-minute meeting agenda for [TOPIC] with [PEOPLE]. Include goals, time per item, owners and the decisions needed."
+ },
+ {
+  "id": "f-16",
+  "title": "Client proposal outline",
+  "category": "Business",
+  "description": "Structure a proposal.",
+  "prompt_text": "Draft an outline for a client proposal for [SERVICE] for [CLIENT TYPE]. Include scope, deliverables, timeline, pricing structure and next steps."
+ },
+ {
+  "id": "f-17",
+  "title": "Brainstorm ideas",
+  "category": "Creative",
+  "description": "Generate many options fast.",
+  "prompt_text": "Give me 15 distinct ideas for [PROJECT/THEME]. Mix safe and unusual ones. For each, add a one-line description and what makes it different."
+ },
+ {
+  "id": "f-18",
+  "title": "Video script",
+  "category": "Creative",
+  "description": "Short-form video structure.",
+  "prompt_text": "Write a [LENGTH]-second video script about [TOPIC] for [PLATFORM]. Start with a strong hook, keep scenes short, and include on-screen text and a closing call to action."
+ },
+ {
+  "id": "f-19",
+  "title": "Brand voice",
+  "category": "Creative",
+  "description": "Define how a brand sounds.",
+  "prompt_text": "Describe a brand voice for [BRAND] that serves [AUDIENCE]. Give 5 voice traits, do and don't examples, and 3 sample taglines."
+ },
+ {
+  "id": "f-20",
+  "title": "Colour palette idea",
+  "category": "Creative",
+  "description": "Get a palette with reasons.",
+  "prompt_text": "Suggest a colour palette for [PROJECT] with a [MOOD] feel. Give 5 colours with hex codes, their roles (background, text, accent) and a contrast warning if any pair is hard to read."
+ },
+ {
+  "id": "f-21",
+  "title": "Prioritise my tasks",
+  "category": "Productivity",
+  "description": "Decide what to do first.",
+  "prompt_text": "Here is my task list with deadlines:\n[TASKS]\n\nSort them by priority using urgency and impact. Explain the order and suggest what I can drop or delegate."
+ },
+ {
+  "id": "f-22",
+  "title": "Plan my day",
+  "category": "Productivity",
+  "description": "Turn goals into time blocks.",
+  "prompt_text": "Plan my day from [START] to [END]. Fixed events: [EVENTS]. Goals: [GOALS]. Build time blocks with short breaks and a buffer for surprises."
+ },
+ {
+  "id": "f-23",
+  "title": "Break down a project",
+  "category": "Productivity",
+  "description": "Make a big goal doable.",
+  "prompt_text": "Break the project \"[PROJECT]\" into milestones and small tasks I can finish in under 2 hours each. Mark dependencies and the first three tasks to start with."
+ },
+ {
+  "id": "f-24",
+  "title": "Decision helper",
+  "category": "Productivity",
+  "description": "Compare options clearly.",
+  "prompt_text": "Help me decide between [OPTION A] and [OPTION B]. My priorities: [PRIORITIES]. Compare them in a table, point out risks, and tell me what extra information would change the answer."
+ }
+]
