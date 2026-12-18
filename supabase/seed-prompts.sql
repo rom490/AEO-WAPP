@@ -1,7 +1,8 @@
--- AIO starter prompts (24 rows). Run once in Supabase > SQL Editor.
+-- AIO starter prompts (24 rows). Run in Supabase > SQL Editor.
 -- Inserts data only. It does not change the table, RLS or any policy.
--- Safe to re-run? No: running it twice creates duplicates. Check the table first.
-insert into public.prompts (title, category, description, prompt_text) values
+-- Safe to re-run: it inserts only when the table is completely empty, so it never creates duplicates.
+insert into public.prompts (title, category, description, prompt_text)
+select v.* from (values
   ($p$Rewrite for clarity$p$, $p$Writing$p$, $p$Make a draft shorter and easier to read.$p$, $p$Rewrite the text below so it is clear, concise and easy to read. Keep the meaning and my voice. Remove filler words and split long sentences.
 
 Text:
@@ -50,4 +51,6 @@ Notes:
 Sort them by priority using urgency and impact. Explain the order and suggest what I can drop or delegate.$p$),
   ($p$Plan my day$p$, $p$Productivity$p$, $p$Turn goals into time blocks.$p$, $p$Plan my day from [START] to [END]. Fixed events: [EVENTS]. Goals: [GOALS]. Build time blocks with short breaks and a buffer for surprises.$p$),
   ($p$Break down a project$p$, $p$Productivity$p$, $p$Make a big goal doable.$p$, $p$Break the project "[PROJECT]" into milestones and small tasks I can finish in under 2 hours each. Mark dependencies and the first three tasks to start with.$p$),
-  ($p$Decision helper$p$, $p$Productivity$p$, $p$Compare options clearly.$p$, $p$Help me decide between [OPTION A] and [OPTION B]. My priorities: [PRIORITIES]. Compare them in a table, point out risks, and tell me what extra information would change the answer.$p$);
+  ($p$Decision helper$p$, $p$Productivity$p$, $p$Compare options clearly.$p$, $p$Help me decide between [OPTION A] and [OPTION B]. My priorities: [PRIORITIES]. Compare them in a table, point out risks, and tell me what extra information would change the answer.$p$)
+) as v(title, category, description, prompt_text)
+where not exists (select 1 from public.prompts);
