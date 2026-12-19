@@ -9,6 +9,10 @@ export async function copyText(text) {
   let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
   ta.remove(); return ok;
 }
+/* cleanup hooks: games register timers / key handlers here; the router runs them on every navigation */
+const leaveFns = [];
+export const onLeave = (fn) => leaveFns.push(fn);
+export const runLeave = () => { while (leaveFns.length) { try { leaveFns.pop()(); } catch { /* ignore */ } } };
 let timer;
 export function toast(msg) {
   let t = document.getElementById("toast");

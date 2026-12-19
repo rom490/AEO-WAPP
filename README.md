@@ -20,6 +20,9 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 
 **Profile**: theme, optional name, saved items, privacy information and a confirmed "clear local data" action. Everything is stored in this browser only.
 
+## Games
+Five original, dependency-free browser games live under `#/games`: Tic-Tac-Toe (2 players, computer easy or medium), Memory Match, 2048, Snake and Rock Paper Scissors. Pure rules live in `js/games/logic.js` (unit-tested with `node scripts/test-games.mjs`); the UI is in `js/games/*.js`. Best scores are stored in `localStorage` under `aio.game.*` and can be reset from Profile. No sound, embeds, logins or external assets.
+
 ## Supabase prompt library (Phase 4)
 - Settings live in `js/config.js`: `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Only the public *publishable* key goes there; the code refuses `sb_secret_...` and `service_role` keys.
 - The Prompt library reads `public.prompts` with one read-only `GET /rest/v1/prompts?select=id,title,category,prompt_text,description` (native `fetch`, 8 s timeout). Nothing is ever written.

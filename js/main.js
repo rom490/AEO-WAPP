@@ -15,6 +15,13 @@ import { unitsTool } from "./tools/units.js";
 import { formatter } from "./tools/formatter.js";
 import { summarizerPage } from "./tools/summarizer.js";
 import { cleanupPage } from "./tools/cleanup.js";
+import { gamesPage } from "./pages/games.js";
+import { tictactoe } from "./games/tictactoe.js";
+import { memory } from "./games/memory.js";
+import { g2048 } from "./games/g2048.js";
+import { snake } from "./games/snake.js";
+import { rps } from "./games/rps.js";
+import { runLeave } from "./ui.js";
 
 const view = document.getElementById("view");
 const link = (s) => `<a href="${s.href}" data-id="${s.id}">${icon(s.icon)}<span>${s.title}</span></a>`;
@@ -30,11 +37,13 @@ paintTheme();
 
 const TOOLS = { "word-counter": wordCounter, "case-converter": caseConverter, json: jsonTool, qr: qrTool, password: passwordTool, units: unitsTool, formatter };
 const AI = { prompts: promptsPage, summarizer: summarizerPage, cleanup: cleanupPage };
+const GAMES = { tictactoe, memory, "2048": g2048, snake, rps };
 const titleOf = (id) => ITEMS.find((i) => i.id === id)?.title;
 const NOT_FOUND = `<div class="hero"><h1>Page not found</h1><p>That page doesn't exist. <a class="ext" href="#/">Go home</a>.</p></div>`;
 
 async function route() {
   const [, a = "", b = ""] = (location.hash.replace(/^#/, "") || "/").split("/");
+  runLeave();
   let active = "home", title = "AIO — All In One";
   try {
     if (a === "") home(view);
@@ -44,6 +53,8 @@ async function route() {
     else if (a === "ai" && !b) { section(view, "ai"); active = "ai"; title = "AI · AIO"; }
     else if (a === "ai" && AI[b]) { await AI[b](view); active = "ai"; title = `${titleOf(b)} · AIO`; }
     else if (a === "learn" || a === "creative") { await hubPage(view, a, b); active = a === "learn" ? "learn" : "home"; title = `${a === "learn" ? "Learn" : "Creative"} · AIO`; }
+    else if (a === "games" && !b) { gamesPage(view); active = "games"; title = "Games · AIO"; }
+    else if (a === "games" && GAMES[b]) { GAMES[b](view); active = "games"; title = `${titleOf(b)} · AIO`; }
     else if (a === "profile") { profile(view); active = "profile"; title = "Profile · AIO"; }
     else view.innerHTML = NOT_FOUND;
   } catch (err) {
@@ -53,6 +64,17 @@ async function route() {
   document.title = title;
   document.querySelectorAll(".nav a, .bottom a").forEach((el) => { el.removeAttribute("aria-current"); if (el.dataset.id === active) el.setAttribute("aria-current", "page"); });
   window.scrollTo(0, 0);
+  view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter");
+  initReveal(view);
+}
+/* scroll-in animation: elements with .reveal fade up once. Without IntersectionObserver or with reduced motion they just show. */
+function initReveal(root) {
+  const els = [...root.querySelectorAll(".reveal")];
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach((e) => e.classList.add("in")); return; }
+  document.documentElement.classList.add("rv");
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  els.forEach((e) => io.observe(e));
 }
 window.addEventListener("hashchange", route);
 route();

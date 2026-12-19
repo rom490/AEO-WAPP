@@ -74,6 +74,24 @@ for (const id of ids) {
   await page.waitForSelector(".item.res");
   ck(`Learn/${id} has exactly 5 cards`, (await page.locator(".item.res").count()) === 5);
 }
+
+// Games on the deployed site
+await page.goto(SITE + "#/games", { waitUntil: "networkidle" });
+await page.waitForSelector(".gcard");
+ck("Games hub shows 5 games", (await page.locator(".gcard").count()) === 5);
+ck("Nav has 6 entries incl. Games", (await page.locator("#nav-side a").allTextContents()).map((s) => s.trim()).join(",") === "Home,AI,Tools,Learn,Games,Profile");
+for (const g of ["tictactoe", "memory", "2048", "snake", "rps"]) {
+  await page.goto(SITE + "#/games/" + g, { waitUntil: "networkidle" });
+  ck(`Game ${g} loads`, (await page.locator("#game").count()) === 1 && (await page.locator("#game").innerText()).length > 10);
+}
+await page.goto(SITE + "#/games/tictactoe", { waitUntil: "networkidle" });
+await page.click('[data-mode="pvp"]');
+for (const i of [0, 3, 1, 4, 2]) await page.click(`.cell[data-i="${i}"]`);
+ck("Live Tic-Tac-Toe: X wins a round", (await page.textContent("#st")).includes("X wins"));
+await page.goto(SITE + "#/games/2048", { waitUntil: "networkidle" });
+const before = await page.$$eval(".t", (t) => t.map((x) => x.dataset.v).join());
+for (const k of ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"]) await page.keyboard.press(k);
+ck("Live 2048: keyboard moves tiles", before !== (await page.$$eval(".t", (t) => t.map((x) => x.dataset.v).join())));
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 ck("no horizontal overflow at 390px", overflow <= 1, `overflow ${overflow}`);
 ck("no console/page errors", errors.length === 0, errors.join(" | ").slice(0, 200));

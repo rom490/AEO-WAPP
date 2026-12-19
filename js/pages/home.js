@@ -1,48 +1,57 @@
-import { SECTIONS, CREATIVE, ITEMS, search } from "../registry.js";
+import { ITEMS, search } from "../registry.js";
 import { icon } from "../icons.js";
 import { esc } from "../util.js";
 import { store } from "../store.js";
+import { ART } from "../games/art.js";
 
-const CHIPS = {
-  learn: ["Programming", "Cybersecurity", "Web", "Cloud", "Creative", "Technology"],
-  creative: ["Design", "Typography", "Colour", "Photography", "Video", "Free assets"]
-};
-const tile = (s, cls) => {
-  const live = ITEMS.filter((i) => i.section === s.id && i.ready).map((i) => i.title);
-  const chips = (live.length ? live : CHIPS[s.id] || []).slice(0, cls.includes("t-xl") ? 6 : 4);
-  return `<a class="tile ${cls}" href="${s.href}"><span class="ico">${icon(s.icon)}</span><h3>${esc(s.title)}</h3><p>${esc(s.blurb)}</p>
-    <span class="chips" aria-hidden="true">${chips.map((c) => `<span>${esc(c)}</span>`).join("")}</span><span class="go" aria-hidden="true">Open &rarr;</span></a>`;
-};
-const itemCard = (i) => i.ready
-  ? `<a class="card" href="${i.href}"><span class="badge live">Live</span><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p></a>`
-  : `<div class="card" aria-disabled="true"><span class="badge">Coming soon</span><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p></div>`;
+const tools = ITEMS.filter((i) => i.section === "tools");
+const ai = ITEMS.filter((i) => i.section === "ai");
+const games = ITEMS.filter((i) => i.section === "games");
+const CHAPTERS = [
+  ["01", "AI", "#/ai", "ai", "A prompt library plus offline text helpers. No AI model is connected, and nothing needs an API key.", `${ai.length} helpers`],
+  ["02", "Tools", "#/tools", "tools", "Counters, converters, a JSON validator, QR codes and a password generator. Everything runs in your browser.", `${tools.length} tools`],
+  ["03", "Learn", "#/learn", "learn", "Hand-picked free resources for programming, security, web, cloud, creative skills and technology.", "6 topics · 5 resources each"],
+  ["04", "Games", "#/games", "games", "Tic-Tac-Toe, Memory Match, 2048, Snake and Rock Paper Scissors for a quick break.", `${games.length} games`],
+  ["05", "Creative", "#/creative", "creative", "Design, typography, colour, photography and video resources.", "6 collections"]
+];
+const mini = (i) => `<a class="mini" href="${i.href}"><span class="ico">${icon(i.icon || "text")}</span><span><b>${esc(i.title)}</b><small>${esc(i.desc)}</small></span></a>`;
 
 export function home(root) {
-  const cats = [SECTIONS.find((s) => s.id === "ai"), SECTIONS.find((s) => s.id === "tools"), SECTIONS.find((s) => s.id === "learn"), CREATIVE];
-  const recent = ITEMS.filter((i) => i.ready && !i.featured).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4);
+  const name = store.get("name", "");
+  const marquee = [...tools, ...ai, ...games].map((i) => `<span>${esc(i.title)}</span>`).join("");
   root.innerHTML = `
     <section class="hero hero-home">
-      <span class="eyebrow pill">${store.get("name", "") ? "Welcome, " + esc(store.get("name", "")) : "All In One"}</span>
-      <h1>Everything useful.<br><span class="grad">One free place.</span></h1>
-      <p>AI prompts, everyday tools, learning resources and creative resources. No ads, no sign-up, no tracking.</p>
+      <span class="eyebrow pill">${name ? "Welcome, " + esc(name) : "All In One"}</span>
+      <h1>Tools, prompts,<br>lessons &amp; games.<br><span class="grad">All in one.</span></h1>
+      <p class="lead">AIO is a free place to get things done and take a break: everyday tools, a prompt library, curated learning resources and small browser games. No ads. No sign-up. No tracking.</p>
+      <div class="row cta"><a class="btn primary lg" href="#/tools">Explore tools ${icon("arrow")}</a><a class="btn lg" href="#/games">Play a game</a><a class="btn lg ghost" href="#/ai/prompts">Browse prompts</a></div>
       <form class="search" role="search" id="home-search">
         ${icon("search")}
         <label class="sr" for="q">Search AIO</label>
-        <input id="q" type="search" placeholder="Search tools, prompts, resources" autocomplete="off">
+        <input id="q" type="search" placeholder="Search tools, prompts, games, resources" autocomplete="off">
         <ul class="results" id="results" aria-live="polite"></ul>
       </form>
     </section>
-    <section class="sec" aria-labelledby="h-cats"><div class="sec-head"><h2 id="h-cats">Explore</h2></div>
-      <div class="bento">${tile(cats[0], "t-xl")}${tile(cats[1], "t-wide")}${tile(cats[2], "t-sm")}${tile(cats[3], "t-sm")}</div></section>
-    <section class="sec" aria-labelledby="h-feat"><div class="sec-head"><h2 id="h-feat">Featured tools</h2><a href="#/tools">All tools</a></div>
-      <div class="grid">${ITEMS.filter((i) => i.featured).map(itemCard).join("")}</div></section>
-    ${recent.length ? `<section class="sec" aria-labelledby="h-new"><div class="sec-head"><h2 id="h-new">More to try</h2></div>
-      <div class="grid">${recent.map(itemCard).join("")}</div></section>` : ""}
-    <section class="sec" aria-labelledby="h-quick"><div class="sec-head"><h2 id="h-quick">Quick access</h2></div>
-      <div class="grid">
-        <a class="card" href="#/tools/word-counter"><h3>Count words</h3><p>Paste text, see the numbers instantly.</p></a>
-        <a class="card" href="#/profile"><h3>Switch theme</h3><p>Dark or light, saved on this device.</p></a>
-      </div></section>`;
+    <div class="marquee" aria-hidden="true"><div class="track">${marquee}${marquee}</div></div>
+
+    <section class="sec reveal" aria-labelledby="h-ch"><div class="sec-head"><h2 id="h-ch">Everything in AIO</h2></div>
+      <ol class="chapters">${CHAPTERS.map(([n, t, h, ic, d, c]) => `<li><a href="${h}"><span class="num">${n}</span><span class="ctitle">${t}</span><span class="cdesc">${esc(d)}</span><span class="cmeta">${esc(c)}</span><span class="carrow" aria-hidden="true">${icon("arrow")}</span></a></li>`).join("")}</ol></section>
+
+    <section class="sec reveal" aria-labelledby="h-hi"><div class="sec-head"><h2 id="h-hi">Highlights</h2></div>
+      <div class="bento">
+        <a class="tile t-game" href="#/games/2048"><div class="tile-art">${ART["2048"]}</div><span class="eyebrow">Games</span><h3>Take a break with 2048</h3><p>Swipe or use the arrow keys. Your best score is saved on this device.</p><span class="go">Play now ${icon("arrow")}</span></a>
+        <a class="tile t-prompt" href="#/ai/prompts"><span class="eyebrow">Prompt library</span><h3>Prompts you can paste and use</h3>
+          <blockquote class="quote">Write a [LANGUAGE] function that [WHAT IT SHOULD DO]. Give me the code with short comments, two example calls and the edge cases I should test.</blockquote>
+          <span class="go">Browse prompts ${icon("arrow")}</span></a>
+        <a class="tile t-learn" href="#/learn"><span class="eyebrow">Learn</span><h3>Free resources, five per topic</h3><p>OWASP, MDN, AWS Skill Builder, DaVinci Resolve and more.</p><span class="go">Start learning ${icon("arrow")}</span></a>
+        <a class="tile t-priv" href="#/profile"><span class="eyebrow">Privacy</span><h3>Yours, on your device</h3><p>No account. Saved items and scores never leave your browser.</p><span class="go">Open profile ${icon("arrow")}</span></a>
+      </div></section>
+
+    <section class="sec reveal" aria-labelledby="h-feat"><div class="sec-head"><h2 id="h-feat">Featured tools</h2><a href="#/tools">All tools</a></div>
+      <div class="minis">${ITEMS.filter((i) => i.featured).map(mini).join("")}</div></section>
+
+    <section class="sec reveal cta-band" aria-labelledby="h-end"><h2 id="h-end">Free, simple, yours.</h2><p>Pick a tool, learn something new, or play a round. Nothing to install.</p>
+      <div class="row"><a class="btn primary lg" href="#/tools">Open Tools</a><a class="btn lg" href="#/games">Open Games</a></div></section>`;
   const input = root.querySelector("#q"), out = root.querySelector("#results");
   const run = () => {
     const r = search(input.value);

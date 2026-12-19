@@ -6,7 +6,7 @@ export async function promptsPage(root) {
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: "AI", href: "#/ai" }, "Prompt library")}
     <header class="hero"><h1>Prompt library</h1><p>Ready-to-use prompts for any AI chat tool. Replace the [BRACKETS] with your details, then copy.</p></header>
     <div class="notice info" id="note"><p>Prompts are text you copy into another tool. AIO itself does not run an AI model.</p></div>
-    <div id="body" class="pad-t"><p>Loading prompts…</p></div>`;
+    <div id="body" class="pad-t"><p class="sr">Loading prompts…</p><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>`;
   const body = root.querySelector("#body");
   let data;
   const stale = () => !body.isConnected || root.querySelector("#body") !== body; // user navigated away while loading
