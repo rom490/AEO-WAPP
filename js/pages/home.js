@@ -55,6 +55,19 @@ export function home(root) {
       <div><p style="margin-bottom:1rem">A small library. Five resources per topic, free to start, chosen so you do not have to search.</p>
       <ol>${LEARN.map((t, i) => `<li><a href="#/learn/${LEARN_IDS[i]}"><small>0${i + 1}</small>${t}</a></li>`).join("")}</ol></div>
     </section>
+    <section class="h-about" aria-labelledby="ha">
+      <figure class="about-photo reveal"><img src="assets/img/om.jpg" width="720" height="955" alt="Om, the creator of AIO, smiling with arms crossed" loading="lazy" decoding="async"><figcaption>Om · RM0</figcaption></figure>
+      <div class="about-copy reveal d1">
+        <div class="h-label"><b>About</b><span>(the person behind AIO)</span></div>
+        <h2 id="ha">Hi, I'm <span class="it">Om.</span></h2>
+        <p>I'm the owner and builder of AIO. I'm a BCA student studying IT and Cybersecurity in Gujarat, India, and I work as a frontend developer, video editor and motion designer under my creative brand, RM0.</p>
+        <p>AIO started as a simple idea: keep the tools, prompts, lessons and games I reach for every day in one fast, free place, with no accounts and no ads.</p>
+        <div class="about-links">
+          <a class="btn primary" href="https://rom490.github.io/rom490/" target="_blank" rel="noopener noreferrer">My portfolio <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://rom490.github.io/AIO/" target="_blank" rel="noopener noreferrer">Work with AIO <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
     <nav class="cta" aria-label="Start here">
       <a href="#/ai/prompts">Start with a prompt <span>Prompt library →</span></a>
       <a href="#/tools">Open the toolbox <span>${tools.length} tools →</span></a>
