@@ -1,170 +1,380 @@
 [
  {
   "id": "f-1",
-  "title": "Rewrite for clarity",
+  "title": "Professional email from rough notes",
   "category": "Writing",
-  "description": "Make a draft shorter and easier to read.",
-  "prompt_text": "Rewrite the text below so it is clear, concise and easy to read. Keep the meaning and my voice. Remove filler words and split long sentences.\n\nText:\n[PASTE TEXT]"
+  "description": "Turn bullet points into a polished email.",
+  "prompt_text": "Act as a professional business writer. Write an email to [RECIPIENT AND ROLE] about [TOPIC].\n\nMy rough notes:\n[PASTE NOTES]\n\nGoal of the email: [WHAT I WANT THEM TO DO]\nTone: [friendly / formal / firm but polite]\nLength: under [120] words.\n\nGive me: 1) three subject line options, 2) the email body with a clear request and deadline, 3) one line I can use as a polite follow-up if they do not reply."
  },
  {
   "id": "f-2",
-  "title": "Professional email",
+  "title": "Reply to a difficult email",
   "category": "Writing",
-  "description": "Draft a polite, direct email.",
-  "prompt_text": "Write a professional email to [RECIPIENT] about [TOPIC]. Goal: [WHAT YOU WANT THEM TO DO]. Tone: [friendly / formal]. Keep it under 120 words and end with a clear next step."
+  "description": "Respond calmly to a complaint or tense message.",
+  "prompt_text": "Here is an email I received:\n[PASTE EMAIL]\n\nMy situation: [WHAT REALLY HAPPENED]\nWhat I want to achieve: [OUTCOME, e.g. keep the client / set a boundary]\n\nWrite a calm, respectful reply that acknowledges their concern, explains my side briefly without blaming, and proposes a clear next step. Give two versions: one short (under 80 words) and one detailed."
  },
  {
   "id": "f-3",
-  "title": "Blog post outline",
+  "title": "Resume bullet points that show impact",
   "category": "Writing",
-  "description": "Structure an article before writing it.",
-  "prompt_text": "Create a detailed outline for a blog post titled \"[TITLE]\" for [AUDIENCE]. Include a hook, 5 to 7 sections with key points, and a closing call to action."
+  "description": "Rewrite weak resume lines with results.",
+  "prompt_text": "Improve the resume bullet points below for a [JOB TITLE] application.\n\nCurrent bullets:\n[PASTE BULLETS]\n\nRewrite each one using the pattern: strong action verb + what I did + measurable result. If I did not give numbers, add [bracketed placeholders] I can fill in honestly; do not invent facts. Keep each bullet under 25 words and show the old and new version side by side in a table."
  },
  {
   "id": "f-4",
-  "title": "Proofread and explain",
+  "title": "Tailored cover letter",
   "category": "Writing",
-  "description": "Fix mistakes and learn from them.",
-  "prompt_text": "Proofread the text below. Show the corrected version first, then list each change with a one-line reason.\n\nText:\n[PASTE TEXT]"
+  "description": "Write a cover letter that matches a job post.",
+  "prompt_text": "Write a one-page cover letter for the role of [JOB TITLE] at [COMPANY].\n\nJob description:\n[PASTE JOB POST]\n\nMy background: [YOUR SKILLS, PROJECTS, EDUCATION]\n\nStructure: strong opening that names the role, two short paragraphs matching my experience to their top requirements, and a confident closing. Use a [warm / formal] tone and only facts from my background. Avoid cliches like \"passionate team player\"."
  },
  {
   "id": "f-5",
-  "title": "Explain this code",
-  "category": "Coding",
-  "description": "Understand unfamiliar code.",
-  "prompt_text": "Explain what the following [LANGUAGE] code does, step by step, as if I am a beginner. Then point out any bugs or risky parts.\n\nCode:\n[PASTE CODE]"
+  "title": "Blog post from an outline",
+  "category": "Writing",
+  "description": "Draft a full article with a clear structure.",
+  "prompt_text": "Write a blog post titled \"[TITLE]\" for [AUDIENCE] who want to [GOAL].\n\nTarget length: [800] words. Tone: [conversational / expert].\nMain points to cover: [POINT 1], [POINT 2], [POINT 3].\n\nInclude a hook in the first two sentences, short paragraphs, descriptive subheadings, one real-life example, and a closing call to action. End with 3 alternative headlines and a 150-character meta description."
  },
  {
   "id": "f-6",
-  "title": "Debug an error",
-  "category": "Coding",
-  "description": "Find the cause of an error message.",
-  "prompt_text": "I get this error in [LANGUAGE/FRAMEWORK]:\n[ERROR MESSAGE]\n\nRelevant code:\n[CODE]\n\nExplain the most likely cause, then give the smallest fix and why it works."
+  "title": "Rewrite for clarity and tone",
+  "category": "Writing",
+  "description": "Make any text clearer and more natural.",
+  "prompt_text": "Rewrite the text below so it is clear, concise and easy to read for [AUDIENCE].\n\nText:\n[PASTE TEXT]\n\nRules: keep my meaning and voice, remove filler words, split sentences longer than 25 words, and use active voice. Give the rewritten version first, then a short list of the 5 biggest changes and why you made them."
  },
  {
   "id": "f-7",
-  "title": "Code review",
-  "category": "Coding",
-  "description": "Get a structured review.",
-  "prompt_text": "Review this [LANGUAGE] code for correctness, readability, security and performance. List issues by severity and suggest concrete improvements.\n\n[PASTE CODE]"
+  "title": "Proofread and teach me why",
+  "category": "Writing",
+  "description": "Fix grammar and learn from each mistake.",
+  "prompt_text": "Proofread the text below for grammar, spelling, punctuation and word choice.\n\nText:\n[PASTE TEXT]\n\nOutput format: 1) the corrected text, 2) a table with columns Original | Correction | Rule or reason (one line each), 3) the two mistakes I make most often and a simple tip to avoid each."
  },
  {
   "id": "f-8",
-  "title": "Write unit tests",
-  "category": "Coding",
-  "description": "Cover normal and edge cases.",
-  "prompt_text": "Write unit tests for the function below using [TEST FRAMEWORK]. Cover normal cases, edge cases and invalid input. Explain what each test checks.\n\n[PASTE FUNCTION]"
+  "title": "Instagram caption set",
+  "category": "Writing",
+  "description": "Captions with hooks, hashtags and a call to action.",
+  "prompt_text": "Write 5 Instagram captions for a post about [TOPIC] for [BRAND OR PERSONAL ACCOUNT] aimed at [AUDIENCE].\n\nTone: [funny / inspiring / professional]. Each caption needs: a scroll-stopping first line, 2 to 3 short lines of value, a call to action, and 5 relevant hashtags (mix of popular and niche). Keep each under 150 words and do not use more than 2 emojis."
  },
  {
   "id": "f-9",
-  "title": "Explain like I'm new",
-  "category": "Study",
-  "description": "Plain-language explanations.",
-  "prompt_text": "Explain [TOPIC] to someone new to it. Use simple words, one real-life analogy and a short example. Then give me 3 questions to check my understanding."
+  "title": "LinkedIn post that sounds human",
+  "category": "Writing",
+  "description": "Share an experience or lesson professionally.",
+  "prompt_text": "Write a LinkedIn post about [EXPERIENCE OR LESSON] for [AUDIENCE, e.g. recruiters, fellow students].\n\nStructure: a one-line hook, a short story in 4 to 6 short lines, the lesson in one sentence, and a closing question that invites comments. Under 200 words, no buzzwords, first person, and no more than 3 hashtags at the end."
  },
  {
   "id": "f-10",
-  "title": "Study plan",
-  "category": "Study",
-  "description": "Turn a goal into a schedule.",
-  "prompt_text": "Create a [NUMBER]-week study plan to learn [SUBJECT]. I can study [HOURS] hours per week. Include weekly goals, practice tasks and a final mini project."
+  "title": "Generate a working function",
+  "category": "Coding",
+  "description": "Get clean, commented code for a specific task.",
+  "prompt_text": "Write a [LANGUAGE] function that [WHAT IT SHOULD DO].\n\nInputs: [INPUTS WITH TYPES]\nOutput: [EXPECTED OUTPUT]\nConstraints: [e.g. no external libraries, must handle empty input]\n\nGive me: 1) the code with short comments, 2) two example calls with expected results, 3) the time complexity, and 4) edge cases I should test."
  },
  {
   "id": "f-11",
-  "title": "Quiz me",
-  "category": "Study",
-  "description": "Active recall practice.",
-  "prompt_text": "Quiz me on [TOPIC] with 10 questions that increase in difficulty. Ask one at a time, wait for my answer, then tell me if I am right and explain."
+  "title": "Explain code line by line",
+  "category": "Coding",
+  "description": "Understand code you did not write.",
+  "prompt_text": "Explain the following [LANGUAGE] code to a beginner.\n\n[PASTE CODE]\n\nFirst give a 2-sentence summary of what it does. Then explain it block by block in plain language, defining any technical terms. Finish with potential bugs or bad practices and how to fix them."
  },
  {
   "id": "f-12",
-  "title": "Summarise lecture notes",
-  "category": "Study",
-  "description": "Condense notes into key points.",
-  "prompt_text": "Turn my notes below into a one-page summary: key ideas, definitions, and 5 likely exam questions with short answers.\n\nNotes:\n[PASTE NOTES]"
+  "title": "Debug an error message",
+  "category": "Coding",
+  "description": "Find the real cause and the smallest fix.",
+  "prompt_text": "I am getting this error in [LANGUAGE / FRAMEWORK, version]:\n[PASTE FULL ERROR AND STACK TRACE]\n\nRelevant code:\n[PASTE CODE]\n\nWhat I expected: [EXPECTED]\nWhat happens: [ACTUAL]\nWhat I already tried: [ATTEMPTS]\n\nExplain the most likely cause, give the smallest fix with corrected code, explain why it works, and list 2 other possible causes if the fix does not solve it."
  },
  {
   "id": "f-13",
-  "title": "Product description",
-  "category": "Business",
-  "description": "Clear, honest marketing copy.",
-  "prompt_text": "Write a product description for [PRODUCT] aimed at [AUDIENCE]. Include 3 benefits, one short paragraph and a call to action. Do not exaggerate or invent features."
+  "title": "Code review like a senior developer",
+  "category": "Coding",
+  "description": "Get a structured review with priorities.",
+  "prompt_text": "Review this [LANGUAGE] code as a senior developer.\n\n[PASTE CODE]\n\nCheck for: correctness, readability, security issues, performance and missing error handling. Format the answer as a table with columns Severity (high / medium / low) | Problem | Suggested fix. End with the three improvements that matter most and a cleaned-up version of the riskiest part."
  },
  {
   "id": "f-14",
-  "title": "SWOT analysis",
-  "category": "Business",
-  "description": "Quick strategic overview.",
-  "prompt_text": "Create a SWOT analysis for [BUSINESS/IDEA] in [MARKET]. Give 4 points for each quadrant and finish with 3 recommended next actions."
+  "title": "Plan a project step by step",
+  "category": "Coding",
+  "description": "Turn an idea into milestones and tasks.",
+  "prompt_text": "I want to build [PROJECT IDEA] using [TECH STACK]. My level: [beginner / intermediate]. I can work [HOURS] hours per week.\n\nCreate a project plan with: the minimum viable version (what to build first), a feature list split into must-have and nice-to-have, a folder structure, milestones with estimated time, and the first 5 small tasks I can start today. Warn me about common mistakes in this kind of project."
  },
  {
   "id": "f-15",
-  "title": "Meeting agenda",
-  "category": "Business",
-  "description": "Run shorter, sharper meetings.",
-  "prompt_text": "Create a [DURATION]-minute meeting agenda for [TOPIC] with [PEOPLE]. Include goals, time per item, owners and the decisions needed."
+  "title": "Write unit tests",
+  "category": "Coding",
+  "description": "Cover normal, edge and error cases.",
+  "prompt_text": "Write unit tests for this [LANGUAGE] code using [TEST FRAMEWORK].\n\n[PASTE CODE]\n\nCover normal cases, edge cases (empty, very large, wrong type) and error handling. Name each test clearly, add a one-line comment saying what it proves, and tell me which behavior is still untested."
  },
  {
   "id": "f-16",
-  "title": "Client proposal outline",
-  "category": "Business",
-  "description": "Structure a proposal.",
-  "prompt_text": "Draft an outline for a client proposal for [SERVICE] for [CLIENT TYPE]. Include scope, deliverables, timeline, pricing structure and next steps."
+  "title": "Refactor messy code",
+  "category": "Coding",
+  "description": "Make code simpler without changing behavior.",
+  "prompt_text": "Refactor the following [LANGUAGE] code to be cleaner and easier to maintain without changing its behavior.\n\n[PASTE CODE]\n\nShow the refactored code, then a list of what you changed (naming, duplication, function size, etc.) and why. Point out anything you were unsure about so I can check it."
  },
  {
   "id": "f-17",
-  "title": "Brainstorm ideas",
-  "category": "Creative",
-  "description": "Generate many options fast.",
-  "prompt_text": "Give me 15 distinct ideas for [PROJECT/THEME]. Mix safe and unusual ones. For each, add a one-line description and what makes it different."
+  "title": "Learn a concept with exercises",
+  "category": "Coding",
+  "description": "Practice a programming topic hands-on.",
+  "prompt_text": "Teach me [PROGRAMMING CONCEPT, e.g. recursion] in [LANGUAGE]. I am a [beginner].\n\nExplain it with a real-life analogy, show one simple example and one realistic example, then give me 3 practice exercises of increasing difficulty. Do not show the solutions until I ask, and tell me what to do if I get stuck."
  },
  {
   "id": "f-18",
-  "title": "Video script",
-  "category": "Creative",
-  "description": "Short-form video structure.",
-  "prompt_text": "Write a [LENGTH]-second video script about [TOPIC] for [PLATFORM]. Start with a strong hook, keep scenes short, and include on-screen text and a closing call to action."
+  "title": "SQL query helper",
+  "category": "Coding",
+  "description": "Write and explain a database query.",
+  "prompt_text": "I use [DATABASE, e.g. PostgreSQL] with these tables:\n[PASTE TABLE NAMES AND COLUMNS]\n\nWrite a SQL query that [WHAT I WANT TO FIND]. Explain each clause in plain language, mention how to make it faster (indexes), and show what the result columns will look like. Also warn me if my request could be unsafe, such as building queries from user input."
  },
  {
   "id": "f-19",
-  "title": "Brand voice",
-  "category": "Creative",
-  "description": "Define how a brand sounds.",
-  "prompt_text": "Describe a brand voice for [BRAND] that serves [AUDIENCE]. Give 5 voice traits, do and don't examples, and 3 sample taglines."
+  "title": "Explain a topic simply",
+  "category": "Study",
+  "description": "Understand something hard from scratch.",
+  "prompt_text": "Explain [TOPIC] to me as if I am a [beginner / first-year student]. Start with a one-sentence definition, then a real-life analogy, then the key ideas in 5 bullet points, then one worked example. Finish with 3 questions to test my understanding and the most common misconceptions about this topic."
  },
  {
   "id": "f-20",
-  "title": "Colour palette idea",
-  "category": "Creative",
-  "description": "Get a palette with reasons.",
-  "prompt_text": "Suggest a colour palette for [PROJECT] with a [MOOD] feel. Give 5 colours with hex codes, their roles (background, text, accent) and a contrast warning if any pair is hard to read."
+  "title": "Personalised study plan",
+  "category": "Study",
+  "description": "A week-by-week schedule that fits your time.",
+  "prompt_text": "Create a [NUMBER]-week study plan for [SUBJECT / EXAM]. My exam or goal date: [DATE]. I can study [HOURS] hours per day on [DAYS]. My current level: [LEVEL]. My weak areas: [WEAK TOPICS].\n\nGive me a table with Week | Topics | Daily tasks | Practice | Review. Include revision weeks, one full mock test, and rest days. Keep it realistic."
  },
  {
   "id": "f-21",
-  "title": "Prioritise my tasks",
-  "category": "Productivity",
-  "description": "Decide what to do first.",
-  "prompt_text": "Here is my task list with deadlines:\n[TASKS]\n\nSort them by priority using urgency and impact. Explain the order and suggest what I can drop or delegate."
+  "title": "Exam revision summary",
+  "category": "Study",
+  "description": "One-page notes with likely questions.",
+  "prompt_text": "Turn the notes below into exam revision material for [SUBJECT].\n\n[PASTE NOTES]\n\nGive me: a one-page summary of key ideas, a glossary of important terms, 5 formulas or facts to memorise with a memory trick for each, and 8 likely exam questions with short model answers."
  },
  {
   "id": "f-22",
-  "title": "Plan my day",
-  "category": "Productivity",
-  "description": "Turn goals into time blocks.",
-  "prompt_text": "Plan my day from [START] to [END]. Fixed events: [EVENTS]. Goals: [GOALS]. Build time blocks with short breaks and a buffer for surprises."
+  "title": "Practice quiz with feedback",
+  "category": "Study",
+  "description": "Be quizzed one question at a time.",
+  "prompt_text": "Quiz me on [TOPIC] at [difficulty level]. Ask 10 questions, one at a time, mixing multiple-choice and short-answer. Wait for my answer before continuing. After each answer, tell me if I am right, explain the correct answer briefly, and adjust the next question's difficulty. At the end, give my score and a list of topics to revise."
  },
  {
   "id": "f-23",
-  "title": "Break down a project",
-  "category": "Productivity",
-  "description": "Make a big goal doable.",
-  "prompt_text": "Break the project \"[PROJECT]\" into milestones and small tasks I can finish in under 2 hours each. Mark dependencies and the first three tasks to start with."
+  "title": "Learning roadmap for a new skill",
+  "category": "Study",
+  "description": "Know what to learn first, next and last.",
+  "prompt_text": "Create a learning roadmap for becoming job-ready in [SKILL / CAREER, e.g. cybersecurity analyst]. I am starting from [CURRENT LEVEL] and can study [HOURS] hours per week.\n\nGive stages (Beginner, Intermediate, Advanced) with the topics in each, a free resource type for each topic, 3 portfolio projects, and how to tell I am ready to move to the next stage. Estimate time per stage honestly."
  },
  {
   "id": "f-24",
+  "title": "Flashcards from my notes",
+  "category": "Study",
+  "description": "Create active-recall flashcards.",
+  "prompt_text": "Create [20] flashcards from the notes below. Format as a table with Question | Answer. Keep questions specific, answers under 25 words, and include a mix of definitions, why/how questions and examples.\n\nNotes:\n[PASTE NOTES]"
+ },
+ {
+  "id": "f-25",
+  "title": "Essay or assignment outline",
+  "category": "Study",
+  "description": "Structure a strong answer before writing.",
+  "prompt_text": "Help me plan an essay on \"[ESSAY QUESTION]\" for [COURSE / LEVEL]. Word limit: [NUMBER].\n\nGive me a thesis statement, an outline with a topic sentence and evidence idea for each paragraph, counter-arguments to address, and a conclusion plan. Do not write the essay; I will write it myself."
+ },
+ {
+  "id": "f-26",
+  "title": "Compare two concepts",
+  "category": "Study",
+  "description": "Understand the difference clearly.",
+  "prompt_text": "Compare [CONCEPT A] and [CONCEPT B]. Give a table with Definition | How it works | Advantages | Disadvantages | When to use | Example. Then explain in 3 sentences how to remember the difference, and give one exam-style question that tests it."
+ },
+ {
+  "id": "f-27",
+  "title": "Fix my study habits",
+  "category": "Study",
+  "description": "Practical changes based on my situation.",
+  "prompt_text": "My situation: I study [SUBJECT] and my main problems are [e.g. procrastination, forgetting, phone distraction]. My daily schedule: [SCHEDULE].\n\nSuggest a realistic weekly routine using proven methods such as spaced repetition and the Pomodoro technique, explain how each method works in 2 lines, and give me a 7-day challenge to start building the habit."
+ },
+ {
+  "id": "f-28",
+  "title": "One-page business plan",
+  "category": "Business",
+  "description": "Clarify an idea before you invest time.",
+  "prompt_text": "Create a one-page business plan for [BUSINESS IDEA] in [CITY / MARKET].\n\nInclude: the problem, the target customer, the solution, how it makes money (pricing), main costs, 3 competitors, my unique advantage, a 90-day launch plan, and the biggest risks with ways to reduce them. Use short bullet points and flag any assumptions I must verify."
+ },
+ {
+  "id": "f-29",
+  "title": "Market research summary",
+  "category": "Business",
+  "description": "Understand customers and competitors.",
+  "prompt_text": "Act as a market research analyst. Research the market for [PRODUCT / SERVICE] aimed at [TARGET CUSTOMER] in [REGION].\n\nGive: market size drivers (without inventing exact numbers), customer segments with their needs, 5 competitors with strengths and weaknesses in a table, pricing patterns, trends, and 5 questions I should ask real customers. Mark anything that needs checking against a real source."
+ },
+ {
+  "id": "f-30",
+  "title": "Marketing strategy for 30 days",
+  "category": "Business",
+  "description": "A practical, low-budget plan.",
+  "prompt_text": "Create a 30-day marketing plan for [BUSINESS / PRODUCT] with a budget of [AMOUNT]. Target audience: [AUDIENCE]. Main goal: [e.g. 50 leads, 100 followers who buy].\n\nGive a week-by-week table with Channel | Action | Content idea | Metric to track. Prefer free and low-cost channels, explain why you chose them, and list the 3 metrics that show whether it is working."
+ },
+ {
+  "id": "f-31",
+  "title": "Customer reply templates",
+  "category": "Business",
+  "description": "Handle common customer messages well.",
+  "prompt_text": "I run [BUSINESS TYPE]. Write reply templates for these customer situations: a pricing question, a complaint about [PROBLEM], a refund request, a delayed order, and a thank-you after purchase.\n\nTone: [friendly and professional]. Each template should be under 100 words, include [placeholders] for names and details, and end with a clear next step."
+ },
+ {
+  "id": "f-32",
+  "title": "Product or service description",
+  "category": "Business",
+  "description": "Clear, honest sales copy.",
+  "prompt_text": "Write a product description for [PRODUCT / SERVICE] aimed at [CUSTOMER TYPE]. Key features: [FEATURES]. Price: [PRICE].\n\nInclude a headline, a 2-sentence opening about the customer's problem, 3 benefits (not just features), a short FAQ with 3 questions, and a call to action. Do not exaggerate or invent claims."
+ },
+ {
+  "id": "f-33",
+  "title": "SWOT and next actions",
+  "category": "Business",
+  "description": "Turn analysis into decisions.",
+  "prompt_text": "Create a SWOT analysis for [BUSINESS / IDEA] in [MARKET]. Give 4 specific points for each quadrant, not generic statements. Then pick the 3 most important insights and turn them into concrete actions for the next 30 days with an owner placeholder and a success measure for each."
+ },
+ {
+  "id": "f-34",
+  "title": "Freelance proposal",
+  "category": "Business",
+  "description": "Win clients with a clear proposal.",
+  "prompt_text": "Write a freelance proposal for [CLIENT TYPE] who needs [SERVICE, e.g. a website, video editing]. Project details: [DETAILS]. My experience: [RELEVANT WORK].\n\nInclude: understanding of their problem, scope and deliverables, timeline, pricing with 2 package options, what I need from them, and next steps. Keep it under one page and confident, not pushy."
+ },
+ {
+  "id": "f-35",
+  "title": "Meeting agenda and notes",
+  "category": "Business",
+  "description": "Run shorter, more useful meetings.",
+  "prompt_text": "Create a [DURATION]-minute meeting agenda for [TOPIC] with [ATTENDEES]. Include the meeting goal, time per item, who leads each item, and the decisions needed. Then give me a template to record notes with sections for Decisions, Action items (owner and deadline) and Open questions."
+ },
+ {
+  "id": "f-36",
+  "title": "Pricing strategy helper",
+  "category": "Business",
+  "description": "Choose a price you can defend.",
+  "prompt_text": "Help me decide the price for [PRODUCT / SERVICE]. My costs: [COSTS]. Competitor prices: [PRICES]. My target customer: [CUSTOMER]. My goal: [e.g. profit, fast growth].\n\nExplain 3 pricing approaches, calculate the minimum price I need to break even if I give the numbers, recommend one with reasons, and suggest a small experiment to test it."
+ },
+ {
+  "id": "f-37",
+  "title": "Brand identity starter",
+  "category": "Creative",
+  "description": "Name, voice and visual direction.",
+  "prompt_text": "I am starting [BRAND TYPE] for [AUDIENCE]. Values: [VALUES]. Style I like: [REFERENCES].\n\nGive me: 10 name ideas with a note on each, a 1-sentence brand promise, 5 brand voice traits with do and don't examples, a colour palette with hex codes and where to use each colour, a font pairing idea, and 3 tagline options."
+ },
+ {
+  "id": "f-38",
+  "title": "Logo concept directions",
+  "category": "Creative",
+  "description": "Three clearly different logo ideas.",
+  "prompt_text": "Suggest 3 different logo concept directions for [BRAND NAME], a [BUSINESS TYPE] for [AUDIENCE]. For each: the idea and symbolism, style (wordmark / icon / emblem), colours, font style, where it works best, and one risk. Then tell me which concept suits [e.g. small social media avatars] and why."
+ },
+ {
+  "id": "f-39",
+  "title": "Reel or short video script",
+  "category": "Creative",
+  "description": "A hook-first script with shots.",
+  "prompt_text": "Write a [30]-second Instagram Reel script about [TOPIC] for [AUDIENCE]. Format as a table with Time | Visual / shot | On-screen text | Voiceover. Start with a hook in the first 2 seconds, keep scenes under 4 seconds, and end with a call to action. Suggest music mood and 3 caption options."
+ },
+ {
+  "id": "f-40",
+  "title": "YouTube thumbnail concepts",
+  "category": "Creative",
+  "description": "Ideas that earn the click.",
+  "prompt_text": "My YouTube video is titled \"[VIDEO TITLE]\" for [AUDIENCE]. Give me 5 thumbnail concepts. For each describe: the main image, facial expression or object, 3 to 4 words of text maximum, colour contrast, and why it creates curiosity. Add 3 better title options and warn me against misleading clickbait."
+ },
+ {
+  "id": "f-41",
+  "title": "Video editing plan",
+  "category": "Creative",
+  "description": "Structure an edit before opening the software.",
+  "prompt_text": "I am editing a [LENGTH] video about [TOPIC] in [SOFTWARE, e.g. DaVinci Resolve / CapCut]. My footage: [DESCRIPTION].\n\nGive me an editing plan: the story structure, pacing for each section, where to use cuts, transitions and text, suggested sound design and music approach, colour grading mood, and export settings for [PLATFORM]."
+ },
+ {
+  "id": "f-42",
+  "title": "Poster or social post design brief",
+  "category": "Creative",
+  "description": "A clear brief for any design.",
+  "prompt_text": "Create a design brief for a [POSTER / INSTAGRAM POST] for [EVENT OR OFFER]. Audience: [AUDIENCE]. Include: the one message, headline and supporting text, layout idea (what goes where), colour palette and font style, image suggestions, and a checklist to confirm readability on a phone. Offer 2 alternative layouts."
+ },
+ {
+  "id": "f-43",
+  "title": "Motion graphics idea list",
+  "category": "Creative",
+  "description": "Ideas for text animation and transitions.",
+  "prompt_text": "Give me 10 motion graphics ideas for a [DURATION] [intro / title / lower third] for [BRAND OR VIDEO]. For each describe the animation, the easing feel, the colours, and how to build it in [After Effects / Alight Motion / CapCut] using keyframes. Mark which 3 are best for a beginner."
+ },
+ {
+  "id": "f-44",
+  "title": "Creative brainstorm engine",
+  "category": "Creative",
+  "description": "Many ideas, then the best three.",
+  "prompt_text": "Brainstorm 15 original ideas for [PROJECT OR THEME] for [AUDIENCE]. Mix safe and bold ideas. For each: a title, a one-line description, and what makes it different. Then rank your top 3 by how easy they are to start and explain how I could test each one this week."
+ },
+ {
+  "id": "f-45",
+  "title": "Content calendar for a creator",
+  "category": "Creative",
+  "description": "Never run out of post ideas.",
+  "prompt_text": "Create a 4-week content calendar for a [NICHE] creator on [PLATFORMS]. I can post [NUMBER] times per week. Give a table with Day | Format | Topic | Hook | Call to action. Balance education, entertainment and promotion, and include 4 repeatable content series."
+ },
+ {
+  "id": "f-46",
+  "title": "Plan my day",
+  "category": "Productivity",
+  "description": "Time blocks around real commitments.",
+  "prompt_text": "Plan my day from [START TIME] to [END TIME]. Fixed events: [EVENTS WITH TIMES]. Tasks I want done: [TASKS WITH ESTIMATED TIME]. My energy is highest in the [morning / evening].\n\nGive a time-blocked schedule with short breaks, a 30-minute buffer for surprises, my 3 must-do tasks highlighted, and what to drop if I run late."
+ },
+ {
+  "id": "f-47",
+  "title": "Prioritise my task list",
+  "category": "Productivity",
+  "description": "Decide what to do first.",
+  "prompt_text": "Here is my task list with deadlines:\n[TASKS AND DEADLINES]\n\nSort them using the Eisenhower matrix (urgent / important). Show a table with Task | Category | Why | When to do it. Tell me what to delegate, postpone or delete, and the single first task to start now."
+ },
+ {
+  "id": "f-48",
+  "title": "SMART goal builder",
+  "category": "Productivity",
+  "description": "Turn a vague goal into a plan.",
+  "prompt_text": "My goal: [GOAL]. My deadline: [DATE]. My current situation: [CURRENT LEVEL]. Time available: [HOURS PER WEEK].\n\nRewrite it as a SMART goal, break it into monthly milestones and weekly actions, list possible obstacles with solutions, and give me a simple way to track progress every Sunday."
+ },
+ {
+  "id": "f-49",
+  "title": "Weekly review template",
+  "category": "Productivity",
+  "description": "Reflect and plan the next week.",
+  "prompt_text": "Guide me through a 15-minute weekly review. Ask me one question at a time about: what I finished, what I did not finish and why, what drained or energised me, and my top 3 priorities for next week. After my answers, summarise the lessons and write next week's plan in a short checklist."
+ },
+ {
+  "id": "f-50",
+  "title": "Organise my research",
+  "category": "Productivity",
+  "description": "Turn scattered notes into a clear structure.",
+  "prompt_text": "I am researching [TOPIC] for [PURPOSE]. Here are my raw notes and links:\n[PASTE NOTES]\n\nGroup them into themes, remove duplicates, summarise each theme in 2 to 3 sentences, list contradictions or gaps, and suggest 5 next questions to research. Present it as a structured outline I can paste into my notes app."
+ },
+ {
+  "id": "f-51",
+  "title": "Improve a repeated workflow",
+  "category": "Productivity",
+  "description": "Find steps to remove or automate.",
+  "prompt_text": "Here is how I currently do [REPEATED TASK], step by step:\n[DESCRIBE STEPS AND TIME EACH TAKES]\n\nFind steps that can be removed, combined, templated or automated with free tools. Give a new, shorter workflow, estimate the time saved, and list a checklist to follow the first week so the new habit sticks."
+ },
+ {
+  "id": "f-52",
+  "title": "Break a big project into tasks",
+  "category": "Productivity",
+  "description": "Make a large goal doable.",
+  "prompt_text": "Break the project \"[PROJECT]\" into milestones and small tasks that each take under 2 hours. Mark dependencies, give a realistic order, estimate total time, and highlight the first three tasks to start today. Deadline: [DATE]."
+ },
+ {
+  "id": "f-53",
   "title": "Decision helper",
   "category": "Productivity",
   "description": "Compare options clearly.",
-  "prompt_text": "Help me decide between [OPTION A] and [OPTION B]. My priorities: [PRIORITIES]. Compare them in a table, point out risks, and tell me what extra information would change the answer."
+  "prompt_text": "Help me decide between [OPTION A] and [OPTION B]. My priorities in order: [PRIORITIES]. Constraints: [BUDGET / TIME].\n\nCompare them in a table against my priorities, explain the risks of each, tell me what extra information would change your answer, and suggest a low-risk way to test the choice first."
+ },
+ {
+  "id": "f-54",
+  "title": "Beat procrastination",
+  "category": "Productivity",
+  "description": "A tiny first step and a plan.",
+  "prompt_text": "I keep delaying [TASK]. The reasons I think I am avoiding it: [REASONS]. Give me a 5-minute starter step, a way to make the task less overwhelming, a focus session plan (e.g. 25 minutes work, 5 minutes break), and a reward system. Keep it kind and practical."
  }
 ]

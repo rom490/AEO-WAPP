@@ -22,7 +22,7 @@ export async function hubPage(root, kind, catId) {
   if (!catId) {
     root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, c.label)}
       <header class="hero"><span class="eyebrow">${icon(c.icon)}</span><h1>${c.label}</h1><p>${esc(c.intro)}</p></header>
-      <div class="grid">${cats.map((x) => `<a class="card" href="#/${kind}/${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="badge live">${x.items.length} resources</span></a>`).join("")}</div>
+      <div class="grid stagger">${cats.map((x) => `<a class="card cat" href="#/${kind}/${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="card-foot"><span class="badge live">${x.items.length} resources</span><span class="go" aria-hidden="true">Browse &rarr;</span></span></a>`).join("")}</div>
       <div class="notice info pad-t"><p>${esc(c.note)}</p></div>`;
     return;
   }
@@ -31,14 +31,14 @@ export async function hubPage(root, kind, catId) {
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: c.label, href: `#/${kind}` }, cat.title)}
     <header class="hero"><h1>${esc(cat.title)}</h1><p>${esc(cat.desc)}</p></header>
     <div class="notice info"><p>${esc(c.note)}</p></div>
-    <div class="stack pad-t">${cat.items.map((i) => {
+    <div class="stack pad-t stagger">${cat.items.map((i, n) => {
       const links = i.links && i.links.length ? i.links : [{ label: "Open site", url: i.url }];
       const multi = links.length > 1;
       const hosts = [...new Set(links.map((l) => host(l.url)))].join(" · ");
       return `
-      <article class="item"><div class="meta"><span class="badge live">${esc(i.kind)}</span><span class="dom">${esc(hosts)} · external link${multi ? "s" : ""}</span></div>
+      <article class="item res"><span class="mono-tile" aria-hidden="true">${esc((i.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}</span><div class="res-body"><div class="meta"><span class="badge live">${esc(i.kind)}</span><span class="dom">${esc(hosts)} · external link${multi ? "s" : ""}</span></div>
         <h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>
         <div class="row">${links.map((l, n) => `<a class="btn${n === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${multi ? esc(l.label) : "Open site"} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`).join("")}
-        ${saveBtn({ id: "res:" + i.url, title: i.title, url: i.url, kind: c.label })}</div></article>`;
+        ${saveBtn({ id: "res:" + i.url, title: i.title, url: i.url, kind: c.label })}</div></div></article>`;
     }).join("")}</div>`;
 }

@@ -20,7 +20,7 @@ const view = document.getElementById("view");
 const link = (s) => `<a href="${s.href}" data-id="${s.id}">${icon(s.icon)}<span>${s.title}</span></a>`;
 document.getElementById("nav-side").innerHTML = SECTIONS.map(link).join("");
 document.getElementById("nav-bottom").innerHTML = SECTIONS.map(link).join("");
-document.getElementById("btn-search").innerHTML = icon("search");
+document.getElementById("btn-search").innerHTML = icon("search") + '<span class="lbl">Search</span>';
 
 const themeBtn = document.getElementById("btn-theme");
 const paintTheme = () => { const d = currentTheme() === "dark"; themeBtn.innerHTML = icon(d ? "sun" : "moon"); themeBtn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); };

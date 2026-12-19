@@ -16,7 +16,7 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 
 **AI section**: this is *not* a live AI model. It has a prompt library (search, categories, copy), an offline extractive summarizer that picks key sentences, and an offline text cleanup tool.
 
-**Learn / Creative**: curated free external resources in six categories each, from `data/learn.json` and `data/creative.json`. AIO does not host courses or issue certificates.
+**Learn / Creative**: curated free external resources. Every Learn category has exactly 5 resources (some cards hold two genuine links); Creative has six categories, from `data/learn.json` and `data/creative.json`. AIO does not host courses or issue certificates.
 
 **Profile**: theme, optional name, saved items, privacy information and a confirmed "clear local data" action. Everything is stored in this browser only.
 
@@ -24,7 +24,7 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 - Settings live in `js/config.js`: `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Only the public *publishable* key goes there; the code refuses `sb_secret_...` and `service_role` keys.
 - The Prompt library reads `public.prompts` with one read-only `GET /rest/v1/prompts?select=id,title,category,prompt_text,description` (native `fetch`, 8 s timeout). Nothing is ever written.
 - If Supabase is not configured, unreachable, times out, rejects the key or returns bad data, the library automatically shows the offline copy and says so ("Offline copy"). A live result shows "Live from Supabase". An empty table is reported as empty, never replaced silently with fake live data.
-- `supabase/seed-prompts.sql` fills an empty table with the 24 starter prompts (run it once in the Supabase SQL Editor). `supabase/verify-security.sql` has read-only checks for RLS and policies. No schema or policy changes are made by this repo.
+- The library has 54 prompts (9 in each of Writing, Coding, Study, Business, Creative, Productivity). `supabase/seed-prompts.sql` fills an empty table; `supabase/sync-prompts.sql` replaces the table content with the current set (run either in the Supabase SQL Editor). `data/fallback-prompts.json` must always match them. `supabase/verify-security.sql` has read-only checks for RLS and policies. No schema or policy changes are made by this repo.
 - `node scripts/check-supabase.mjs` (or the **Check Supabase connection** workflow) tests the live connection read-only.
 
 ## Editing resources

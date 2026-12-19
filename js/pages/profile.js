@@ -7,14 +7,14 @@ export function profile(root) {
     const items = saved.list(), name = store.get("name", "");
     root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, "Profile")}
       <header class="hero"><h1>Profile</h1><p>No account, no login. Everything here is saved only in this browser on this device.</p></header>
-      <div class="stack">
+      <div class="stack profile-grid">
         <section class="panel" aria-labelledby="p-theme"><h2 id="p-theme">Theme</h2>
           <div class="row" role="radiogroup" aria-label="Theme">
             <button type="button" class="btn" role="radio" data-t="dark">Dark</button><button type="button" class="btn" role="radio" data-t="light">Light</button></div></section>
         <section class="panel" aria-labelledby="p-name"><h2 id="p-name">Your name (optional)</h2>
           <p>Used only for the greeting on Home. It never leaves this device.</p>
           <div class="row"><label class="sr" for="nm">Your name</label><input class="input" id="nm" maxlength="30" value="${esc(name)}" placeholder="e.g. Om" autocomplete="off"><button type="button" class="btn primary" id="savename">Save name</button></div></section>
-        <section class="panel" aria-labelledby="p-saved"><h2 id="p-saved">Saved items (${items.length})</h2>
+        <section class="panel wide" aria-labelledby="p-saved"><h2 id="p-saved">Saved items (${items.length})</h2>
           ${items.length ? `<ul class="results" style="margin:0">${items.map((x) => `<li><div class="item" style="padding:.8rem 1rem"><div class="row spread"><span><b>${esc(x.title)}</b> <span class="dom">· ${esc(x.kind || "")}</span></span>
             <span class="row">${x.url ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : `<a class="btn" href="${esc(x.href || "#/")}">Open</a>`}<button type="button" class="btn" data-rm="${esc(x.id)}" aria-label="Remove ${esc(x.title)}">Remove</button></span></div></div></li>`).join("")}</ul>`
             : `<p>Nothing saved yet. Use the Save button on any tool, prompt or resource.</p>`}</section>

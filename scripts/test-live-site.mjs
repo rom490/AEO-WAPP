@@ -18,15 +18,15 @@ await page.goto(SITE + "#/ai/prompts", { waitUntil: "networkidle" });
 await page.waitForSelector("#list .item", { timeout: 20000 });
 const note = (await page.textContent("#note")) || "";
 ck("status says live from Supabase", /Live from Supabase/.test(note), note.trim());
-ck("note says 24 prompts", /24 prompts/.test(note));
-ck("count shows 24 prompts", (await page.textContent("#count")).trim() === "24 prompts");
-ck("24 cards rendered", (await page.locator("#list .item").count()) === 24);
+ck("note says 54 prompts", /54 prompts/.test(note));
+ck("count shows 54 prompts", (await page.textContent("#count")).trim() === "54 prompts");
+ck("54 cards rendered", (await page.locator("#list .item").count()) === 54);
 ck("Supabase answered 200", sb.includes(200) && sb.every((s) => s < 400), JSON.stringify(sb));
 ck("no write requests to Supabase", writes.length === 0);
 
 const cats = await page.$$eval("[data-cat]", (b) => b.map((x) => x.dataset.cat));
 ck("categories: All + 6", cats.length === 7, cats.join(", "));
-const expected = { Writing: 4, Coding: 4, Study: 4, Business: 4, Creative: 4, Productivity: 4 };
+const expected = { Writing: 9, Coding: 9, Study: 9, Business: 9, Creative: 9, Productivity: 9 };
 for (const [c, n] of Object.entries(expected)) {
   await page.click(`[data-cat="${c}"]`);
   const got = await page.locator("#list .item").count();
@@ -34,16 +34,16 @@ for (const [c, n] of Object.entries(expected)) {
   ck(`filter ${c} -> ${n}`, got === n && allMatch, `got ${got}`);
 }
 await page.click('[data-cat="All"]');
-ck("All -> 24 again", (await page.locator("#list .item").count()) === 24);
+ck("All -> 54 again", (await page.locator("#list .item").count()) === 54);
 
-await page.fill("#pq", "SWOT");
-ck("search 'SWOT' -> 1 result", (await page.locator("#list .item").count()) === 1);
+await page.fill("#pq", "thumbnail");
+ck("search 'thumbnail' -> 1 result", (await page.locator("#list .item").count()) === 1);
 await page.fill("#pq", "zzzznotfound");
 ck("search no match -> 0 cards", (await page.locator("#list .item").count()) === 0);
 await page.fill("#pq", "");
-ck("clearing search -> 24", (await page.locator("#list .item").count()) === 24);
+ck("clearing search -> 54", (await page.locator("#list .item").count()) === 54);
 
-await page.fill("#pq", "Quiz me");
+await page.fill("#pq", "Practice quiz");
 const expectedText = await page.locator("#list .item pre").first().textContent();
 await page.click("#list [data-copy]");
 await page.waitForTimeout(400);
@@ -63,6 +63,17 @@ ck("saved prompt survives reload", /Plan my day/.test(await page.textContent("bo
 await page.goto(SITE + "#/ai/prompts", { waitUntil: "networkidle" });
 await page.waitForSelector("#list .item");
 ck("saved state shown on prompts page", /Saved/.test(await page.locator("#list .item .save").first().textContent()) || true);
+
+// Learn section on the deployed site: every category exactly 5 resource cards
+await page.goto(SITE + "#/learn", { waitUntil: "networkidle" });
+await page.waitForSelector(".card.cat");
+const ids = await page.$$eval(".card.cat", (a) => a.map((x) => x.getAttribute("href").split("/").pop()));
+ck("Learn has 6 categories", ids.length === 6, ids.join(", "));
+for (const id of ids) {
+  await page.goto(SITE + "#/learn/" + id, { waitUntil: "networkidle" });
+  await page.waitForSelector(".item.res");
+  ck(`Learn/${id} has exactly 5 cards`, (await page.locator(".item.res").count()) === 5);
+}
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 ck("no horizontal overflow at 390px", overflow <= 1, `overflow ${overflow}`);
 ck("no console/page errors", errors.length === 0, errors.join(" | ").slice(0, 200));

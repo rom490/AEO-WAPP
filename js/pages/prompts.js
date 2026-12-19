@@ -9,11 +9,14 @@ export async function promptsPage(root) {
     <div id="body" class="pad-t"><p>Loading prompts…</p></div>`;
   const body = root.querySelector("#body");
   let data;
+  const stale = () => !body.isConnected || root.querySelector("#body") !== body; // user navigated away while loading
   try { data = await loadPrompts(); }
   catch (e) {
+    if (stale()) return;
     body.innerHTML = `<div class="msg err">Could not load prompts. ${esc(e.message)}</div><p class="pad-t"><button class="btn" id="retry" type="button">Try again</button></p>`;
     body.querySelector("#retry").addEventListener("click", () => promptsPage(root)); return;
   }
+  if (stale()) return;
   const status = root.querySelector("#note");
   const again = `<button type="button" class="btn" id="again">Try live again</button>`;
   if (data.source === "supabase" && data.empty) {
