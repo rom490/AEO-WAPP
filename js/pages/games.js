@@ -22,14 +22,13 @@ export function gamesPage(root) {
     <div class="gbody"><span class="badge live">${esc(g.cat)}</span><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><p class="gstat">${esc(stat(g.id))}</p>
     <a class="btn primary" href="${g.href}">${icon("play")} Play<span class="sr"> ${esc(g.title)}</span></a></div></article>`;
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, "Games")}
-    <header class="hero games-hero"><span class="eyebrow pill">${icon("games")} Take a break</span><h1>Five little games.<br><span class="grad">Zero sign-ups.</span></h1>
-      <p>Original, lightweight and playable on a phone or a keyboard. Your best scores are saved on this device only.</p></header>
+    <header class="mega arc-head"><div class="meta"><span><b>●</b> Arcade</span><span>5 games</span><span>scores stay on this device</span></div><h1>Play<sup>(05)</sup></h1><p class="lede">Five little games. Original, light, and playable on a phone or a keyboard. Zero sign-ups.</p></header>
     <a class="featured" href="${feat.href}" aria-label="Featured game: ${esc(feat.title)}"><div class="featured-art">${ART[feat.id]}</div>
-      <div class="featured-body"><span class="eyebrow">Featured game</span><h2>${esc(feat.title)}</h2><p>${esc(feat.desc)} Arrow keys, WASD or swipe.</p><span class="btn primary">${icon("play")} Play 2048</span></div></a>
-    <section class="sec" aria-labelledby="g-all"><div class="sec-head"><h2 id="g-all">All games</h2></div>
+      <div class="featured-body"><span class="eyebrow">★ Featured</span><h2>${esc(feat.title)}</h2><p>${esc(feat.desc)} Arrow keys, WASD or swipe.</p><span class="btn primary">${icon("play")} Play 2048</span></div></a>
+    <section class="sec g-sec" aria-labelledby="g-all"><div class="sec-head"><h2 id="g-all">All games</h2></div>
       <div class="row" role="group" aria-label="Game categories">${CATS.map((c) => `<button type="button" class="chip" data-gcat="${c}" aria-pressed="${c === "All"}">${c}</button>`).join("")}</div>
       <p class="pad-t sr" id="gcount" aria-live="polite"></p>
-      <div class="ggrid pad-t stagger" id="glist">${games.map(card).join("")}</div></section>`;
+      <div class="ggrid pad-t" id="glist">${games.map(card).join("")}</div></section>`;
   root.querySelector(".sec").addEventListener("click", (e) => {
     const c = e.target.closest("[data-gcat]"); if (!c) return;
     root.querySelectorAll("[data-gcat]").forEach((b) => b.setAttribute("aria-pressed", b === c));

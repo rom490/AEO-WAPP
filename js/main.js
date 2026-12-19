@@ -25,9 +25,23 @@ import { runLeave } from "./ui.js";
 
 const view = document.getElementById("view");
 const link = (s) => `<a href="${s.href}" data-id="${s.id}">${icon(s.icon)}<span>${s.title}</span></a>`;
-document.getElementById("nav-side").innerHTML = SECTIONS.map(link).join("");
+const num = (i) => String(i).padStart(2, "0");
+document.getElementById("nav-side").innerHTML = SECTIONS.map((s, i) => `<a href="${s.href}" data-id="${s.id}"><span class="n">${num(i)}</span><span>${s.title}</span></a>`).join("");
 document.getElementById("nav-bottom").innerHTML = SECTIONS.map(link).join("");
+document.getElementById("menu-links").innerHTML = [...SECTIONS, { id: "creative", title: "Creative", href: "#/creative" }].map((s, i) => `<a href="${s.href}" data-id="${s.id}"><small>${num(i)}</small>${s.title}</a>`).join("");
 document.getElementById("btn-search").innerHTML = icon("search") + '<span class="lbl">Search</span>';
+/* index menu */
+const menu = document.getElementById("menu"), menuBtn = document.getElementById("btn-menu");
+let menuT;
+const setMenu = (open) => {
+  clearTimeout(menuT);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  if (open) { menu.hidden = false; requestAnimationFrame(() => document.body.classList.add("menu-open")); menu.querySelector("a")?.focus({ preventScroll: true }); }
+  else { document.body.classList.remove("menu-open"); menuT = setTimeout(() => { menu.hidden = true; }, 480); }
+};
+menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); } });
 
 const themeBtn = document.getElementById("btn-theme");
 const paintTheme = () => { const d = currentTheme() === "dark"; themeBtn.innerHTML = icon(d ? "sun" : "moon"); themeBtn.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); };
@@ -41,9 +55,11 @@ const GAMES = { tictactoe, memory, "2048": g2048, snake, rps };
 const titleOf = (id) => ITEMS.find((i) => i.id === id)?.title;
 const NOT_FOUND = `<div class="hero"><h1>Page not found</h1><p>That page doesn't exist. <a class="ext" href="#/">Go home</a>.</p></div>`;
 
+let booted = false;
 async function route() {
   const [, a = "", b = ""] = (location.hash.replace(/^#/, "") || "/").split("/");
   runLeave();
+  if (document.body.classList.contains("menu-open")) setMenu(false);
   let active = "home", title = "AIO — All In One";
   try {
     if (a === "") home(view);
@@ -62,6 +78,10 @@ async function route() {
     view.innerHTML = `<div class="hero"><h1>Something went wrong</h1><p>This page failed to load. <a class="ext" href="#/">Go home</a>.</p></div>`;
   }
   document.title = title;
+  const prevSec = document.body.dataset.sec;
+  document.body.dataset.sec = a === "creative" ? "learn" : active;
+  if (booted && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const c = document.getElementById("curtain"); c.classList.remove("go"); void c.offsetWidth; c.classList.add("go"); }
+  booted = true;
   document.querySelectorAll(".nav a, .bottom a").forEach((el) => { el.removeAttribute("aria-current"); if (el.dataset.id === active) el.setAttribute("aria-current", "page"); });
   window.scrollTo(0, 0);
   view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter");

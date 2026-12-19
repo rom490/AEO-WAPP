@@ -4,7 +4,7 @@ import { crumbs, saveBtn, copyWithToast } from "../ui.js";
 
 export async function promptsPage(root) {
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: "AI", href: "#/ai" }, "Prompt library")}
-    <header class="hero"><h1>Prompt library</h1><p>Ready-to-use prompts for any AI chat tool. Replace the [BRACKETS] with your details, then copy.</p></header>
+    <header class="hero"><span class="eyebrow">AI / Library</span><h1>Prompt <span class="it">library</span></h1><p>Ready-to-use prompts for any AI chat tool. Replace the [BRACKETS] with your details, then copy.</p></header>
     <div class="notice info" id="note"><p>Prompts are text you copy into another tool. AIO itself does not run an AI model.</p></div>
     <div id="body" class="pad-t"><p class="sr">Loading prompts…</p><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>`;
   const body = root.querySelector("#body");

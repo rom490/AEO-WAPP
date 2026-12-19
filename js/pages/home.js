@@ -1,68 +1,110 @@
 import { ITEMS, search } from "../registry.js";
-import { icon } from "../icons.js";
 import { esc } from "../util.js";
 import { store } from "../store.js";
-import { ART } from "../games/art.js";
+import { onLeave } from "../ui.js";
 
 const tools = ITEMS.filter((i) => i.section === "tools");
 const ai = ITEMS.filter((i) => i.section === "ai");
 const games = ITEMS.filter((i) => i.section === "games");
 const CHAPTERS = [
-  ["01", "AI", "#/ai", "ai", "A prompt library plus offline text helpers. No AI model is connected, and nothing needs an API key.", `${ai.length} helpers`],
-  ["02", "Tools", "#/tools", "tools", "Counters, converters, a JSON validator, QR codes and a password generator. Everything runs in your browser.", `${tools.length} tools`],
-  ["03", "Learn", "#/learn", "learn", "Hand-picked free resources for programming, security, web, cloud, creative skills and technology.", "6 topics · 5 resources each"],
-  ["04", "Games", "#/games", "games", "Tic-Tac-Toe, Memory Match, 2048, Snake and Rock Paper Scissors for a quick break.", `${games.length} games`],
-  ["05", "Creative", "#/creative", "creative", "Design, typography, colour, photography and video resources.", "6 collections"]
+  ["01", "AI", "#/ai", "#8b5cf6", "#fff", "A prompt library and offline text helpers. No model, no key.", `${ai.length} helpers`],
+  ["02", "Tools", "#/tools", "#ff5c3a", "#0a0a0d", "Counters, converters, JSON, QR codes, passwords. All in your tab.", `${tools.length} tools`],
+  ["03", "Learn", "#/learn", "#f1eee7", "#0d0d11", "Free courses and references, five hand-picked per topic.", "6 topics"],
+  ["04", "Games", "#/games", "#c8f751", "#0a0a0d", "Five small games for a break. Scores stay on your device.", `${games.length} games`],
+  ["05", "Creative", "#/creative", "#ff7ad9", "#0a0a0d", "Type, colour, photo and video resources.", "6 shelves"]
 ];
-const mini = (i) => `<a class="mini" href="${i.href}"><span class="ico">${icon(i.icon || "text")}</span><span><b>${esc(i.title)}</b><small>${esc(i.desc)}</small></span></a>`;
+const LEARN = ["Programming", "Cybersecurity", "Web Development", "Cloud Computing", "Creative Skills", "Technology"];
+const LEARN_IDS = ["programming", "cybersecurity", "web-development", "cloud", "creative-skills", "technology"];
+const STICK = [["Tic-Tac-Toe", "tictactoe", "#fff", "-3deg"], ["Memory", "memory", "#ff7ad9", "2deg"], ["2048", "2048", "#ffd23f", "-1.5deg"], ["Snake", "snake", "#ff5c3a", "3deg"], ["Rock Paper Scissors", "rps", "#7fe0ff", "-2deg"]];
+const MANIFESTO = "No accounts. No ads. No tracking. Just a drawer of useful things, a few good prompts and five games, running entirely in this tab.";
+const HL = new Set(["accounts.", "ads.", "tracking."]);
 
 export function home(root) {
   const name = store.get("name", "");
-  const marquee = [...tools, ...ai, ...games].map((i) => `<span>${esc(i.title)}</span>`).join("");
+  const names = [...tools, ...ai, ...games].map((i) => `<span>${esc(i.title)}</span>`).join("");
+  const words = MANIFESTO.split(" ").map((w) => `<span class="w${HL.has(w) ? " hl" : ""}">${esc(w)}</span>`).join(" ");
   root.innerHTML = `
-    <section class="hero hero-home">
-      <span class="eyebrow pill">${name ? "Welcome, " + esc(name) : "All In One"}</span>
-      <h1>Tools, prompts,<br>lessons &amp; games.<br><span class="grad">All in one.</span></h1>
-      <p class="lead">AIO is a free place to get things done and take a break: everyday tools, a prompt library, curated learning resources and small browser games. No ads. No sign-up. No tracking.</p>
-      <div class="row cta"><a class="btn primary lg" href="#/tools">Explore tools ${icon("arrow")}</a><a class="btn lg" href="#/games">Play a game</a><a class="btn lg ghost" href="#/ai/prompts">Browse prompts</a></div>
-      <form class="search" role="search" id="home-search">
-        ${icon("search")}
-        <label class="sr" for="q">Search AIO</label>
-        <input id="q" type="search" placeholder="Search tools, prompts, games, resources" autocomplete="off">
-        <ul class="results" id="results" aria-live="polite"></ul>
-      </form>
+    <section class="h-hero" aria-label="Welcome">
+      <div class="h-meta"><span>${name ? "Hello, " + esc(name) : "(All In One)"}</span><span>Free · No login · Browser only</span></div>
+      <div class="h-word" id="word" aria-hidden="true"><span>A</span><span>I</span><span class="o">O</span></div>
+      <h1 class="sr">AIO — All In One: tools, prompts, lessons and games</h1>
+      <div class="sticker s1" data-par="-0.08" aria-hidden="true">Free<br>forever<br>✦</div>
+      <div class="sticker s2" data-par="0.12" aria-hidden="true">no sign-up</div>
+      <div class="h-lower">
+        <p class="h-say">Everything you reach for, <b>in one</b> place.</p>
+        <div class="h-side">
+          <p>Everyday tools, a library of prompts, hand-picked lessons and small games. Made to be opened, used and closed.</p>
+          <form class="h-search" role="search" onsubmit="return false"><label class="sr" for="q">Search AIO</label><input id="q" type="search" placeholder="Search tools, prompts, games…" autocomplete="off"></form>
+          <ul class="results" id="results" aria-live="polite"></ul>
+        </div>
+      </div>
     </section>
-    <div class="marquee" aria-hidden="true"><div class="track">${marquee}${marquee}</div></div>
-
-    <section class="sec reveal" aria-labelledby="h-ch"><div class="sec-head"><h2 id="h-ch">Everything in AIO</h2></div>
-      <ol class="chapters">${CHAPTERS.map(([n, t, h, ic, d, c]) => `<li><a href="${h}"><span class="num">${n}</span><span class="ctitle">${t}</span><span class="cdesc">${esc(d)}</span><span class="cmeta">${esc(c)}</span><span class="carrow" aria-hidden="true">${icon("arrow")}</span></a></li>`).join("")}</ol></section>
-
-    <section class="sec reveal" aria-labelledby="h-hi"><div class="sec-head"><h2 id="h-hi">Highlights</h2></div>
-      <div class="bento">
-        <a class="tile t-game" href="#/games/2048"><div class="tile-art">${ART["2048"]}</div><span class="eyebrow">Games</span><h3>Take a break with 2048</h3><p>Swipe or use the arrow keys. Your best score is saved on this device.</p><span class="go">Play now ${icon("arrow")}</span></a>
-        <a class="tile t-prompt" href="#/ai/prompts"><span class="eyebrow">Prompt library</span><h3>Prompts you can paste and use</h3>
-          <blockquote class="quote">Write a [LANGUAGE] function that [WHAT IT SHOULD DO]. Give me the code with short comments, two example calls and the edge cases I should test.</blockquote>
-          <span class="go">Browse prompts ${icon("arrow")}</span></a>
-        <a class="tile t-learn" href="#/learn"><span class="eyebrow">Learn</span><h3>Free resources, five per topic</h3><p>OWASP, MDN, AWS Skill Builder, DaVinci Resolve and more.</p><span class="go">Start learning ${icon("arrow")}</span></a>
-        <a class="tile t-priv" href="#/profile"><span class="eyebrow">Privacy</span><h3>Yours, on your device</h3><p>No account. Saved items and scores never leave your browser.</p><span class="go">Open profile ${icon("arrow")}</span></a>
-      </div></section>
-
-    <section class="sec reveal" aria-labelledby="h-feat"><div class="sec-head"><h2 id="h-feat">Featured tools</h2><a href="#/tools">All tools</a></div>
-      <div class="minis">${ITEMS.filter((i) => i.featured).map(mini).join("")}</div></section>
-
-    <section class="sec reveal cta-band" aria-labelledby="h-end"><h2 id="h-end">Free, simple, yours.</h2><p>Pick a tool, learn something new, or play a round. Nothing to install.</p>
-      <div class="row"><a class="btn primary lg" href="#/tools">Open Tools</a><a class="btn lg" href="#/games">Open Games</a></div></section>`;
-  const input = root.querySelector("#q"), out = root.querySelector("#results");
-  const run = () => {
-    const r = search(input.value);
-    out.innerHTML = input.value.trim() && !r.length
-      ? `<li><small>No results for “${esc(input.value.trim())}”.</small></li>`
-      : r.map((x) => `<li><a href="${x.href}"><span>${esc(x.title)}</span><small>${x.ready === false ? "Coming soon" : ""}</small></a></li>`).join("");
-  };
-  input.addEventListener("input", run);
-  root.querySelector("#home-search").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const first = search(input.value)[0];
-    if (first) location.hash = first.href;
+    <div class="ticker" aria-hidden="true"><div class="track">${names}${names}</div></div>
+    <div class="h-label reveal"><b>Index</b><span>(05)</span></div>
+    <nav class="chapters" aria-label="Sections">${CHAPTERS.map(([n, t, href, c, ci, d, ct]) => `
+      <a href="${href}" style="--c:${c};--ci:${ci}"><span class="no">${n}</span><span class="tt">${t}</span><span class="ch-b"><p>${esc(d)}</p><span class="ct">${esc(ct)} →</span></span></a>`).join("")}</nav>
+    <p class="manifesto" id="manifesto" aria-label="${esc(MANIFESTO)}"><span aria-hidden="true">${words}</span></p>
+    <section class="h-games" aria-labelledby="hg">
+      <div class="h-label"><b>Arcade</b><span>(05 games)</span></div>
+      <h2 id="hg" data-par="0.04">Play.</h2>
+      <div class="stickers">${STICK.map(([t, id, c, r]) => `<a href="#/games/${id}" style="--c:${c};--r:${r}">${esc(t)}</a>`).join("")}</div>
+      <a class="go-all" href="#/games">All games →</a>
+    </section>
+    <section class="h-learn" aria-labelledby="hl">
+      <h2 id="hl">Learn</h2>
+      <div><p style="margin-bottom:1rem">A small library. Five resources per topic, free to start, chosen so you do not have to search.</p>
+      <ol>${LEARN.map((t, i) => `<li><a href="#/learn/${LEARN_IDS[i]}"><small>0${i + 1}</small>${t}</a></li>`).join("")}</ol></div>
+    </section>
+    <nav class="cta" aria-label="Start here">
+      <a href="#/ai/prompts">Start with a prompt <span>Prompt library →</span></a>
+      <a href="#/tools">Open the toolbox <span>${tools.length} tools →</span></a>
+      <a href="#/games/2048">Beat your 2048 <span>Play →</span></a>
+    </nav>`;
+  /* search */
+  const q = root.querySelector("#q"), out = root.querySelector("#results");
+  q.addEventListener("input", () => {
+    const r = search(q.value);
+    out.innerHTML = r.map((x) => `<li><a href="${x.href}"><span>${esc(x.title)}</span><small>${esc((x.desc || x.blurb || "").slice(0, 46))}</small></a></li>`).join("") || (q.value.trim() ? `<li><span class="dom" style="padding:.6rem 0;display:block">No matches</span></li>` : "");
   });
+  motion(root);
+}
+
+function motion(root) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const letters = [...root.querySelectorAll("#word span")];
+  const man = [...root.querySelectorAll("#manifesto .w")];
+  const pars = [...root.querySelectorAll("[data-par]")];
+  if (reduce) { man.forEach((w) => w.classList.add("lit")); return; }
+  /* variable-font wordmark: pointer on desktop, slow wave on touch */
+  let px = 0.5, py = 0.5, moved = false, t0 = performance.now(), raf = 0, cur = letters.map(() => 100);
+  const onMove = (e) => { if (e.pointerType === "touch") return; moved = true; px = e.clientX / innerWidth; py = e.clientY / innerHeight; };
+  addEventListener("pointermove", onMove, { passive: true });
+  const frame = (t) => {
+    raf = requestAnimationFrame(frame);
+    if (scrollY > innerHeight * 1.1) return;
+    letters.forEach((el, i) => {
+      const target = moved ? 75 + 25 * Math.max(0, 1 - Math.abs(px * 3 - i - 0.5) / 1.6) : 87 + 13 * Math.sin((t - t0) / 900 + i * 1.3);
+      cur[i] += (target - cur[i]) * 0.12;
+      el.style.setProperty("--wd", cur[i].toFixed(1));
+      el.style.setProperty("--wt", String(Math.round(520 + 280 * (moved ? 1 - py : (cur[i] - 75) / 25))));
+    });
+  };
+  raf = requestAnimationFrame(frame);
+  /* scroll: manifesto words light up, stickers drift */
+  let ticking = false;
+  const manEl = root.querySelector("#manifesto");
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const r = manEl.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.2)));
+      const n = Math.round(man.length * p);
+      man.forEach((w, i) => w.classList.toggle("lit", i < n));
+      pars.forEach((el) => { el.style.translate = `0 ${(scrollY * parseFloat(el.dataset.par)).toFixed(1)}px`; });
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  onLeave(() => { cancelAnimationFrame(raf); removeEventListener("pointermove", onMove); removeEventListener("scroll", onScroll); });
 }

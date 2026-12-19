@@ -79,7 +79,7 @@ for (const id of ids) {
 await page.goto(SITE + "#/games", { waitUntil: "networkidle" });
 await page.waitForSelector(".gcard");
 ck("Games hub shows 5 games", (await page.locator(".gcard").count()) === 5);
-ck("Nav has 6 entries incl. Games", (await page.locator("#nav-side a").allTextContents()).map((s) => s.trim()).join(",") === "Home,AI,Tools,Learn,Games,Profile");
+ck("Nav has 6 entries incl. Games", (await page.locator("#nav-side a span:last-child").allTextContents()).map((s) => s.trim()).join(",") === "Home,AI,Tools,Learn,Games,Profile");
 for (const g of ["tictactoe", "memory", "2048", "snake", "rps"]) {
   await page.goto(SITE + "#/games/" + g, { waitUntil: "networkidle" });
   ck(`Game ${g} loads`, (await page.locator("#game").count()) === 1 && (await page.locator("#game").innerText()).length > 10);

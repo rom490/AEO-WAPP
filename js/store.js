@@ -4,7 +4,7 @@ const set = (k, v) => { try { localStorage.setItem("aio." + k, JSON.stringify(v)
 export const store = { get, set };
 export function applyTheme(t) {
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0b0b10" : "#f7f7fb");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0a0a0d" : "#f1eee7");
   try { localStorage.setItem("aio.theme", t); } catch { /* ignore */ }
 }
 export const currentTheme = () => document.documentElement.dataset.theme === "light" ? "light" : "dark";

@@ -19,7 +19,7 @@ export function profile(root) {
   const draw = () => {
     const items = saved.list(), name = store.get("name", "");
     root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, "Profile")}
-      <header class="hero"><h1>Profile</h1><p>No account, no login. Everything here is saved only in this browser on this device.</p></header>
+      <header class="mega prof-head"><div class="meta"><span><b>●</b> You</span><span>saved on this device only</span></div><h1>${name ? `Hi, <span class="it">${esc(name)}.</span>` : `Just <span class="it">you.</span>`}</h1><p class="lede">No account, no login. Everything here is saved only in this browser.</p></header>
       <div class="stack profile-grid">
         <section class="panel" aria-labelledby="p-theme"><h2 id="p-theme">Theme</h2>
           <div class="row" role="radiogroup" aria-label="Theme">

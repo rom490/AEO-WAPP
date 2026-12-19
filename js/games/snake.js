@@ -12,7 +12,7 @@ export function snake(root) {
     ${dpad()}<div class="row game-actions"><button type="button" class="btn primary" id="go">Start</button><button type="button" class="btn" id="pause" disabled>Pause</button><button type="button" class="btn" id="again">Restart</button></div>`;
   const cv = el.querySelector("#cv"), ctx = cv.getContext("2d");
   const $ = (q) => el.querySelector(q);
-  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
   const paint = () => {
     const bg = css("--surface-2"), line = css("--border"), acc = css("--accent"), acc2 = css("--accent-text"), food = css("--warn");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height);

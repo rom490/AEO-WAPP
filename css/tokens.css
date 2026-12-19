@@ -1,24 +1,39 @@
+/* AIO tokens: ink + paper, one purple, two signal colours used per section */
 :root, [data-theme="dark"] {
-  --bg: #09090d; --surface: #111117; --surface-2: #181821; --border: #22222d; --border-2: #2f2f3d;
-  --text: #f3f3f8; --muted: #9c9cb1; --accent: #8b5cf6; --accent-text: #a78bfa; --accent-soft: rgba(139,92,246,.13);
-  --on-accent: #fff; --ok: #34d399; --warn: #fbbf24; --danger: #f87171;
-  --shadow: 0 1px 2px rgba(0,0,0,.45); --shadow-lg: 0 12px 32px -12px rgba(0,0,0,.6);
-  --hero-glow: radial-gradient(60% 60% at 50% 0%, rgba(139,92,246,.16), transparent 70%);
-  --tile: linear-gradient(160deg, rgba(139,92,246,.12), rgba(139,92,246,0) 60%);
+  --bg: #0a0a0d; --surface: #121217; --surface-2: #1a1a21; --border: #26262f; --border-2: #3a3a46;
+  --text: #f1eee8; --muted: #a09ea9; --accent: #8b5cf6; --accent-text: #b8a0ff; --accent-soft: rgba(139,92,246,.16);
+  --on-accent: #fff; --ok: #6ee7a0; --warn: #ffd23f; --danger: #ff7a6b;
+  --lime: #c8f751; --coral: #ff5c3a; --pink: #ff7ad9; --sun: #ffd23f; --paper: #f1eee7; --ink: #0a0a0d;
+  --sec: #8b5cf6; --sec-ink: #fff;
+  --shadow: none; --shadow-lg: 0 18px 40px -20px rgba(0,0,0,.7);
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #fafafd; --surface: #ffffff; --surface-2: #f3f3f9; --border: #e6e6ef; --border-2: #d6d6e4;
-  --text: #14141b; --muted: #5a5a6e; --accent: #8b5cf6; --accent-text: #6d3fd9; --accent-soft: rgba(139,92,246,.09);
-  --on-accent: #fff; --ok: #059669; --warn: #b45309; --danger: #dc2626;
-  --shadow: 0 1px 2px rgba(20,20,40,.05); --shadow-lg: 0 12px 28px -14px rgba(60,40,120,.25);
-  --hero-glow: radial-gradient(60% 60% at 50% 0%, rgba(139,92,246,.12), transparent 70%);
-  --tile: linear-gradient(160deg, rgba(139,92,246,.08), rgba(139,92,246,0) 60%);
+  --bg: #f1eee7; --surface: #faf8f3; --surface-2: #e8e4da; --border: #d7d2c5; --border-2: #b9b3a3;
+  --text: #0d0d11; --muted: #5d5a66; --accent: #7440ea; --accent-text: #5a2fc8; --accent-soft: rgba(116,64,234,.1);
+  --on-accent: #fff; --ok: #0a7a45; --warn: #8a5a00; --danger: #c93a2b;
+  --lime: #c8f751; --coral: #ff5c3a; --pink: #ff7ad9; --sun: #ffd23f; --paper: #f1eee7; --ink: #0a0a0d;
+  --sec: #7440ea; --sec-ink: #fff;
+  --shadow: none; --shadow-lg: 0 18px 40px -22px rgba(40,30,80,.35);
   color-scheme: light;
 }
 :root {
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --r-sm: 10px; --r: 14px; --r-lg: 20px;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-sm: 3px; --r: 4px; --r-lg: 6px;
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
-  --ease: cubic-bezier(.2,.7,.2,1); --side: 248px; --bottom: 64px;
+  --ease: cubic-bezier(.2,.7,.2,1); --bottom: 64px; --gut: clamp(1rem, 4vw, 3rem);
 }
+/* Section identities. Each section re-colours the same system. */
+body[data-sec="ai"] { --sec: #8b5cf6; --sec-ink: #fff; }
+body[data-sec="tools"] { --sec: #ff5c3a; --sec-ink: #0a0a0d; --accent: #ff5c3a; --accent-text: #ff8a70; --accent-soft: rgba(255,92,58,.14); --on-accent: #0a0a0d; }
+[data-theme="light"] body[data-sec="tools"] { --accent-text: #c4381b; }
+body[data-sec="games"] { --sec: #c8f751; --sec-ink: #0a0a0d; --accent: #c8f751; --accent-text: #c8f751; --accent-soft: rgba(200,247,81,.16); --on-accent: #0a0a0d; }
+[data-theme="light"] body[data-sec="games"] { --accent-text: #46620a; --accent: #b5e63a; }
+body[data-sec="profile"] { --sec: #f1eee8; --sec-ink: #0a0a0d; }
+[data-theme="light"] body[data-sec="profile"] { --sec: #0d0d11; --sec-ink: #f1eee7; }
+/* Learn flips the page: paper in dark mode, ink in light mode */
+[data-theme="dark"] body[data-sec="learn"] { --bg: #f1eee7; --surface: #faf8f3; --surface-2: #e8e4da; --border: #cfc9ba; --border-2: #0d0d11; --text: #0d0d11; --muted: #55525d; --accent: #5a2fc8; --accent-text: #5a2fc8; --accent-soft: rgba(90,47,200,.1); --on-accent: #fff; --sec: #0d0d11; --sec-ink: #f1eee7; color-scheme: light; }
+[data-theme="light"] body[data-sec="learn"] { --bg: #0a0a0d; --surface: #121217; --surface-2: #1a1a21; --border: #26262f; --border-2: #f1eee8; --text: #f1eee8; --muted: #a09ea9; --accent: #8b5cf6; --accent-text: #b8a0ff; --accent-soft: rgba(139,92,246,.16); --on-accent: #fff; --sec: #f1eee8; --sec-ink: #0a0a0d; color-scheme: dark; }

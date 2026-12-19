@@ -21,17 +21,17 @@ export async function hubPage(root, kind, catId) {
   catch (e) { root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, c.label)}<div class="msg err">Could not load resources (${esc(e.message)}).</div><p class="pad-t"><button class="btn" id="retry" type="button">Try again</button></p>`; root.querySelector("#retry").addEventListener("click", () => hubPage(root, kind, catId)); return; }
   if (!catId) {
     root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, c.label)}
-      <header class="hero"><span class="eyebrow">${icon(c.icon)}</span><h1>${c.label}</h1><p>${esc(c.intro)}</p></header>
-      <div class="grid stagger">${cats.map((x) => `<a class="card cat" href="#/${kind}/${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="card-foot"><span class="badge live">${x.items.length} resources</span><span class="go" aria-hidden="true">Browse &rarr;</span></span></a>`).join("")}</div>
+      <header class="mega learn-head"><div class="meta"><span><b>●</b> Library</span><span>${cats.length} topics</span><span>${cats.reduce((n, x) => n + x.items.length, 0)} resources</span></div><h1>${c.label}</h1><p class="lede">${esc(c.intro)}</p></header>
+      <div class="lib">${cats.map((x, n) => `<a class="card cat" href="#/${kind}/${x.id}"><span class="num" aria-hidden="true">${n + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="card-foot"><span class="badge live">${x.items.length} resources</span><span class="go" aria-hidden="true">Browse &rarr;</span></span></a>`).join("")}</div>
       <div class="notice info pad-t"><p>${esc(c.note)}</p></div>`;
     return;
   }
   const cat = cats.find((x) => x.id === catId);
   if (!cat) { root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: c.label, href: `#/${kind}` }, "Not found")}<div class="hero"><h1>Category not found</h1><p><a class="ext" href="#/${kind}">Back to ${c.label}</a></p></div>`; return; }
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: c.label, href: `#/${kind}` }, cat.title)}
-    <header class="hero"><h1>${esc(cat.title)}</h1><p>${esc(cat.desc)}</p></header>
+    <header class="mega learn-head"><div class="meta"><span><b>●</b> ${c.label}</span><span>${cat.items.length} resources</span></div><h1 style="font-size:clamp(3.2rem,15vw,10rem);line-height:.84">${esc(cat.title)}</h1><p class="lede">${esc(cat.desc)}</p></header>
     <div class="notice info"><p>${esc(c.note)}</p></div>
-    <div class="stack pad-t stagger">${cat.items.map((i, n) => {
+    <div class="shelf">${cat.items.map((i, n) => {
       const links = i.links && i.links.length ? i.links : [{ label: "Open site", url: i.url }];
       const multi = links.length > 1;
       const hosts = [...new Set(links.map((l) => host(l.url)))].join(" · ");
