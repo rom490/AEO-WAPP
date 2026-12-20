@@ -1,7 +1,7 @@
-import { ITEMS, search } from "../registry.js?v=20261220b";
-import { esc } from "../util.js?v=20261220b";
-import { store } from "../store.js?v=20261220b";
-import { onLeave } from "../ui.js?v=20261220b";
+import { ITEMS, search } from "../registry.js?v=20261220c";
+import { esc } from "../util.js?v=20261220c";
+import { store } from "../store.js?v=20261220c";
+import { onLeave } from "../ui.js?v=20261220c";
 
 const tools = ITEMS.filter((i) => i.section === "tools");
 const ai = ITEMS.filter((i) => i.section === "ai");

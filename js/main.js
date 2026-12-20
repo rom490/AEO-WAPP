@@ -1,22 +1,23 @@
-import { SECTIONS, ITEMS } from "./registry.js?v=20261220b";
-import { icon } from "./icons.js?v=20261220b";
-import { currentTheme, applyTheme } from "./store.js?v=20261220b";
-import { home } from "./pages/home.js?v=20261220b";
-import { section } from "./pages/section.js?v=20261220b";
-import { profile } from "./pages/profile.js?v=20261220b";
-import { hubPage } from "./pages/hub.js?v=20261220b";
-import { promptsPage } from "./pages/prompts.js?v=20261220b";
-import { qrTool } from "./tools/qr.js?v=20261220b";
-import { bgRemover } from "./tools/bg-remover.js?v=20261220b";
-import { codingHelper } from "./tools/coding-helper.js?v=20261220b";
-import { gamesPage } from "./pages/games.js?v=20261220b";
-import { tictactoe } from "./games/tictactoe.js?v=20261220b";
-import { memory } from "./games/memory.js?v=20261220b";
-import { g2048 } from "./games/g2048.js?v=20261220b";
-import { snake } from "./games/snake.js?v=20261220b";
-import { rps } from "./games/rps.js?v=20261220b";
-import { runLeave } from "./ui.js?v=20261220b";
-import { intro } from "./intro.js?v=20261220b";
+import { SECTIONS, ITEMS } from "./registry.js?v=20261220c";
+import { icon } from "./icons.js?v=20261220c";
+import { currentTheme, applyTheme } from "./store.js?v=20261220c";
+import { home } from "./pages/home.js?v=20261220c";
+import { section } from "./pages/section.js?v=20261220c";
+import { profile } from "./pages/profile.js?v=20261220c";
+import { hubPage } from "./pages/hub.js?v=20261220c";
+import { promptsPage } from "./pages/prompts.js?v=20261220c";
+import { qrTool } from "./tools/qr.js?v=20261220c";
+import { bgRemover } from "./tools/bg-remover.js?v=20261220c";
+import { codingHelper } from "./tools/coding-helper.js?v=20261220c";
+import { gamesPage } from "./pages/games.js?v=20261220c";
+import { tictactoe } from "./games/tictactoe.js?v=20261220c";
+import { memory } from "./games/memory.js?v=20261220c";
+import { g2048 } from "./games/g2048.js?v=20261220c";
+import { snake } from "./games/snake.js?v=20261220c";
+import { rps } from "./games/rps.js?v=20261220c";
+import { runLeave } from "./ui.js?v=20261220c";
+import { motion } from "./motion.js?v=20261220c";
+import { intro } from "./intro.js?v=20261220c";
 
 const view = document.getElementById("view");
 const link = (s) => `<a href="${s.href}" data-id="${s.id}">${icon(s.icon)}<span>${s.title}</span></a>`;
@@ -95,4 +96,5 @@ function initReveal(root) {
 }
 window.addEventListener("hashchange", route);
 route();
+motion(view);
 intro();

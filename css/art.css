@@ -304,3 +304,35 @@ body.intro-open { overflow: hidden; }
 .bg-grid { display: grid; gap: 1rem; margin-top: 1rem; } @media (min-width: 720px) { .bg-grid { grid-template-columns: 1fr 1fr; } }
 .bg-grid figure { margin: 0; min-width: 0; } .bg-grid canvas { max-width: 100%; height: auto; display: block; border: 1px solid var(--border-2); }
 .checker { background: conic-gradient(#bbb 25%, #eee 0 50%, #bbb 0 75%, #eee 0) 0 0 / 20px 20px; border: 1px solid var(--border-2); } .checker canvas { border: 0; }
+
+/* ===== Motion layer (js/motion.js) — only active when body.fx is set ===== */
+.fx-glow { position: fixed; left: 0; top: 0; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%); filter: blur(30px); mix-blend-mode: screen; will-change: transform; }
+[data-theme="light"] .fx-glow { mix-blend-mode: multiply; opacity: .5 !important; }
+.fx-bar { position: fixed; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #ffd166, var(--accent)); background-size: 200% 100%; transform: scaleX(0); transform-origin: 0 50%; z-index: 90; pointer-events: none; animation: fx-slide 3s linear infinite; }
+@keyframes fx-slide { to { background-position: 200% 0; } }
+body.fx #view { position: relative; z-index: 1; }
+body.fx .rv { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+body.fx .rv.in { opacity: 1; transform: none; }
+body.fx .card, body.fx .slab, body.fx .item, body.fx .chapter, body.fx .chapters > a { position: relative; }
+body.fx .rv.in.tilt { transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-4px); transition: transform .12s ease-out; }
+body.fx .card::after, body.fx .slab::after, body.fx .item::after, body.fx .chapters > a::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%); }
+body.fx .card:hover::after, body.fx .slab:hover::after, body.fx .item:hover::after, body.fx .chapters > a:hover::after { opacity: 1; }
+body.fx .btn, body.fx .chip { position: relative; overflow: hidden; }
+body.fx .btn.primary { transition: transform .2s ease-out, box-shadow .3s; }
+body.fx .btn.primary:hover { box-shadow: 0 10px 30px -8px var(--accent); }
+.ripple { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: currentColor; opacity: .35; pointer-events: none; animation: fx-ripple .65s ease-out forwards; }
+@keyframes fx-ripple { to { transform: scale(24); opacity: 0; } }
+body.fx .mega h1, body.fx header.hero h1 { background: linear-gradient(100deg, currentColor 0 40%, var(--accent) 50%, currentColor 60% 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fx-shine 5s ease-in-out infinite; }
+@keyframes fx-shine { 0%, 15% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+body.fx .ico, body.fx .card .ico { transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+body.fx .card:hover .ico { transform: rotate(-8deg) scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .fx-glow, .fx-bar { display: none; } body.fx .rv { opacity: 1; transform: none; transition: none; } }
+.tips { margin-top: 1rem; padding: 1rem 1.2rem; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; }
+.tips p { margin: 0; }
+body.fx .h-word span { display: inline-block; animation: fx-pop .9s cubic-bezier(.2,1.4,.4,1) both; }
+body.fx .h-word span:nth-child(2) { animation-delay: .12s; } body.fx .h-word span:nth-child(3) { animation-delay: .24s; }
+@keyframes fx-pop { from { opacity: 0; transform: translateY(60px) rotate(-8deg) scale(.8); } }
+body.fx .sticker { animation: fx-float 5s ease-in-out infinite; } body.fx .sticker.s2 { animation-delay: -2.5s; }
+@keyframes fx-float { 50% { translate: 0 -10px; } }

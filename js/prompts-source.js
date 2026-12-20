@@ -5,7 +5,7 @@
        empty?: true,                 // live database answered but has no prompts
        reason?: string, message?: string }  // why the offline copy is being shown
 */
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, REQUEST_TIMEOUT_MS } from "./config.js?v=20261220b";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, REQUEST_TIMEOUT_MS } from "./config.js?v=20261220c";
 
 const FALLBACK_URL = "data/fallback-prompts.json";
 const SELECT = "id,title,category,prompt_text,description";

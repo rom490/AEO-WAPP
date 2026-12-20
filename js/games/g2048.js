@@ -1,5 +1,5 @@
-import { move2048, canMove2048, addTile } from "./logic.js?v=20261220b";
-import { gameShell, gs, listen, onSwipe, dpad } from "./shell.js?v=20261220b";
+import { move2048, canMove2048, addTile } from "./logic.js?v=20261220c";
+import { gameShell, gs, listen, onSwipe, dpad } from "./shell.js?v=20261220c";
 
 export function g2048(root) {
   const el = gameShell(root, { id: "2048", title: "2048", cat: "Puzzle", desc: "Slide tiles with the arrow keys, WASD or a swipe. Equal tiles merge. Reach 2048." });

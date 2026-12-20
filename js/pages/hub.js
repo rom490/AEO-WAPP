@@ -1,6 +1,6 @@
-import { esc } from "../util.js?v=20261220b";
-import { crumbs, saveBtn } from "../ui.js?v=20261220b";
-import { icon } from "../icons.js?v=20261220b";
+import { esc } from "../util.js?v=20261220c";
+import { crumbs, saveBtn } from "../ui.js?v=20261220c";
+import { icon } from "../icons.js?v=20261220c";
 
 const CFG = {
   learn: { label: "Learn", file: "data/learn.json", icon: "learn", intro: "Free learning resources, grouped by topic. AIO does not host courses or issue certificates.", note: "These are links to third-party sites. Free tiers, prices and certificates are set by each provider and can change, so check the site before you sign up." },

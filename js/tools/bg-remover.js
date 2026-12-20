@@ -1,5 +1,5 @@
-import { toolPage } from "../ui.js?v=20261220b";
-import { esc } from "../util.js?v=20261220b";
+import { toolPage } from "../ui.js?v=20261220c";
+import { esc } from "../util.js?v=20261220c";
 
 /* Runs entirely in the browser with Transformers.js and the open MODNet portrait-matting model (Apache-2.0).
    The library and model (about 25 MB) are downloaded from public CDNs the first time and cached by the browser. */

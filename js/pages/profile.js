@@ -1,6 +1,6 @@
-import { currentTheme, applyTheme, store } from "../store.js?v=20261220b";
-import { esc } from "../util.js?v=20261220b";
-import { crumbs, saved, toast, copyWithToast } from "../ui.js?v=20261220b";
+import { currentTheme, applyTheme, store } from "../store.js?v=20261220c";
+import { esc } from "../util.js?v=20261220c";
+import { crumbs, saved, toast, copyWithToast } from "../ui.js?v=20261220c";
 
 const GROUPS = [
   ["Prompts", (x) => x.kind === "Prompt"],
