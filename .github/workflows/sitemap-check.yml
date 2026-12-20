@@ -1,0 +1,16 @@
+name: Sitemap check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://rom490.github.io/AEO-WAPP
+          for f in sitemap.xml robots.txt; do echo "=== $f"; curl -sS -i -A "Googlebot/2.1 (+http://www.google.com/bot.html)" "$U/$f" | head -30 | cat -A | cut -c1-160; done
+          echo "=== bytes"; curl -sS "$U/sitemap.xml" | head -c 120 | xxd | head -4
+          echo "=== redirects"; curl -sSIL -o /dev/null -w "%{http_code} final=%{url_effective} redirects=%{num_redirects} ct=%{content_type} size=%{size_download}\n" "$U/sitemap.xml"
+          curl -sS "$U/sitemap.xml" -o s.xml; (xmllint --noout s.xml && echo XML-VALID) 2>&1
+          echo "=== urls"; for u in $(grep -o '<loc>[^<]*' s.xml | sed 's/<loc>//'); do curl -sS -o /dev/null -w "%{http_code} %{content_type} %{num_redirects} $u\n" -A "Googlebot" "$u"; done
