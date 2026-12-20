@@ -11,8 +11,15 @@ async function getModel(say) {
   if (!tf) { say("Loading the image AI library…"); tf = await import(/* @vite-ignore */ LIB); tf.env.useBrowserCache = false; }
   if (!model) {
     say("Downloading the background-removal model (about 25 MB, first time only)…");
-    model = await tf.AutoModel.from_pretrained(MODEL, { dtype: "fp32" });
-    processor = await tf.AutoProcessor.from_pretrained(MODEL);
+    /* The model host sometimes answers a first plain request with HTTP 405; a no-store request and a retry fix it. */
+    const realFetch = window.fetch;
+    window.fetch = (u, o) => realFetch(u, /huggingface\.co/.test(String(u?.url || u)) ? { ...(o || {}), cache: "no-store" } : o);
+    try {
+      for (let i = 0; ; i++) {
+        try { model = await tf.AutoModel.from_pretrained(MODEL, { dtype: "fp32" }); processor = await tf.AutoProcessor.from_pretrained(MODEL); break; }
+        catch (e) { if (i >= 3) throw e; await new Promise((r) => setTimeout(r, 1500 * (i + 1))); }
+      }
+    } finally { window.fetch = realFetch; }
   }
   return { tf, model, processor };
 }
