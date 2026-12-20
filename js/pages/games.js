@@ -20,11 +20,11 @@ export function gamesPage(root) {
   const feat = games.find((g) => g.id === FEATURED);
   const card = (g) => `<article class="gcard" data-cat="${esc(g.cat)}"><a class="gart" href="${g.href}" aria-label="Play ${esc(g.title)}" tabindex="-1">${ART[g.id]}</a>
     <div class="gbody"><span class="badge live">${esc(g.cat)}</span><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><p class="gstat">${esc(stat(g.id))}</p>
-    <a class="btn primary" href="${g.href}">${icon("play")} Play<span class="sr"> ${esc(g.title)}</span></a></div></article>`;
+    <a class="btn primary" href="${g.href}">${icon("play")} Play Now<span class="sr"> ${esc(g.title)}</span></a></div></article>`;
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, "Games")}
     <header class="mega arc-head"><div class="meta"><span><b>●</b> Arcade</span><span>5 games</span><span>scores stay on this device</span></div><h1>Play<sup>(05)</sup></h1><p class="lede">Five little games. Original, light, and playable on a phone or a keyboard. Zero sign-ups.</p></header>
     <a class="featured" href="${feat.href}" aria-label="Featured game: ${esc(feat.title)}"><div class="featured-art">${ART[feat.id]}</div>
-      <div class="featured-body"><span class="eyebrow">★ Featured</span><h2>${esc(feat.title)}</h2><p>${esc(feat.desc)} Arrow keys, WASD or swipe.</p><span class="btn primary">${icon("play")} Play 2048</span></div></a>
+      <div class="featured-body"><span class="eyebrow">★ Featured</span><h2>${esc(feat.title)}</h2><p>${esc(feat.desc)} Arrow keys, WASD or swipe.</p><span class="btn primary">${icon("play")} Play Now</span></div></a>
     <section class="sec g-sec" aria-labelledby="g-all"><div class="sec-head"><h2 id="g-all">All games</h2></div>
       <div class="row" role="group" aria-label="Game categories">${CATS.map((c) => `<button type="button" class="chip" data-gcat="${c}" aria-pressed="${c === "All"}">${c}</button>`).join("")}</div>
       <p class="pad-t sr" id="gcount" aria-live="polite"></p>

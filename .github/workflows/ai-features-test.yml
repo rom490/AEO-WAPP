@@ -1,0 +1,18 @@
+name: AI features test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node scripts/test-ai-features.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bg-result, path: bg-result.png, if-no-files-found: ignore }

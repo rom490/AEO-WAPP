@@ -7,11 +7,11 @@ const tools = ITEMS.filter((i) => i.section === "tools");
 const ai = ITEMS.filter((i) => i.section === "ai");
 const games = ITEMS.filter((i) => i.section === "games");
 const CHAPTERS = [
-  ["01", "AI", "#/ai", "#8b5cf6", "#fff", "A prompt library and offline text helpers. No model, no key.", `${ai.length} helpers`],
-  ["02", "Tools", "#/tools", "#ff5c3a", "#0a0a0d", "Counters, converters, JSON, QR codes, passwords. All in your tab.", `${tools.length} tools`],
-  ["03", "Learn", "#/learn", "#f1eee7", "#0d0d11", "Free courses and references, five hand-picked per topic.", "6 topics"],
-  ["04", "Games", "#/games", "#c8f751", "#0a0a0d", "Five small games for a break. Scores stay on your device.", `${games.length} games`],
-  ["05", "Creative", "#/creative", "#ff7ad9", "#0a0a0d", "Type, colour, photo and video resources.", "6 shelves"]
+  ["01", "AI", "#/ai", "#8b5cf6", "#fff", "A real AI assistant for questions, writing, code, PDFs and images, plus ready-made prompts.", "Try Now"],
+  ["02", "Tools", "#/tools", "#ff5c3a", "#0a0a0d", "QR codes, image background removal and a coding helper. All in your tab.", "Open Tools"],
+  ["03", "Learn", "#/learn", "#f1eee7", "#0d0d11", "Free courses and references, five hand-picked per topic.", "Open Learn"],
+  ["04", "Games", "#/games", "#c8f751", "#0a0a0d", "Five small games for a break. Scores stay on your device.", "Play Now"],
+  ["05", "Creative", "#/creative", "#ff7ad9", "#0a0a0d", "Type, colour, photo and video resources.", "Open Creative"]
 ];
 const LEARN = ["Programming", "Cybersecurity", "Web Development", "Cloud Computing", "Creative Skills", "Technology"];
 const LEARN_IDS = ["programming", "cybersecurity", "web-development", "cloud", "creative-skills", "technology"];
@@ -33,7 +33,8 @@ export function home(root) {
       <div class="h-lower">
         <p class="h-say">Everything you reach for, <b>in one</b> place.</p>
         <div class="h-side">
-          <p>Everyday tools, a library of prompts, hand-picked lessons and small games. Made to be opened, used and closed.</p>
+          <p>A real AI assistant, three useful tools, a prompt library, hand-picked lessons and small games. Free, with no sign-up.</p>
+          <div class="row"><a class="btn primary" href="#/ai/assistant">Try the AI Assistant</a><a class="btn" href="#/tools">Open Tools</a></div>
           <form class="h-search" role="search" onsubmit="return false"><label class="sr" for="q">Search AIO</label><input id="q" type="search" placeholder="Search tools, prompts, games…" autocomplete="off"></form>
           <ul class="results" id="results" aria-live="polite"></ul>
         </div>
@@ -48,7 +49,7 @@ export function home(root) {
       <div class="h-label"><b>Arcade</b><span>(05 games)</span></div>
       <h2 id="hg" data-par="0.04">Play.</h2>
       <div class="stickers">${STICK.map(([t, id, c, r]) => `<a href="#/games/${id}" style="--c:${c};--r:${r}">${esc(t)}</a>`).join("")}</div>
-      <a class="go-all" href="#/games">All games →</a>
+      <a class="go-all" href="#/games">See all games — Click Here →</a>
     </section>
     <section class="h-learn" aria-labelledby="hl">
       <h2 id="hl">Learn</h2>
@@ -69,9 +70,9 @@ export function home(root) {
       </div>
     </section>
     <nav class="cta" aria-label="Start here">
-      <a href="#/ai/prompts">Start with a prompt <span>Prompt library →</span></a>
-      <a href="#/tools">Open the toolbox <span>${tools.length} tools →</span></a>
-      <a href="#/games/2048">Beat your 2048 <span>Play →</span></a>
+      <a href="#/ai/assistant">Ask the AI Assistant <span>Try Now →</span></a>
+      <a href="#/tools">Open the toolbox <span>Open Tools →</span></a>
+      <a href="#/games/2048">Beat your 2048 <span>Play Now →</span></a>
     </nav>`;
   /* search */
   const q = root.querySelector("#q"), out = root.querySelector("#results");
