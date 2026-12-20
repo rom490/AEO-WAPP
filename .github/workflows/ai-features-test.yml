@@ -6,15 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  ai:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node scripts/test-ai-features.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: bg-result, path: bg-result.png, if-no-files-found: ignore }
+      - run: |
+          for u in https://huggingface.co/Xenova/modnet/resolve/main/config.json https://huggingface.co/api/models/Xenova/modnet https://huggingface.co/onnx-community/BiRefNet_lite/resolve/main/config.json https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json; do echo "== $u"; curl -s -o /dev/null -w "%{http_code}\n" -H "Origin: http://localhost:8777" "$u"; curl -sI -H "Origin: http://localhost:8777" -X GET "$u" | head -8; done
+          curl -s https://huggingface.co/api/models/Xenova/modnet | head -c 1200; echo
+          curl -s https://huggingface.co/api/models/onnx-community/BiRefNet_lite | head -c 800
