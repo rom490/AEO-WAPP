@@ -1,7 +1,7 @@
-import { SECTIONS, ITEMS, TOOL_CATS } from "../registry.js?v=20261220c";
-import { icon } from "../icons.js?v=20261220c";
-import { esc } from "../util.js?v=20261220c";
-import { crumbs } from "../ui.js?v=20261220c";
+import { SECTIONS, ITEMS, TOOL_CATS } from "../registry.js?v=20261220d";
+import { icon } from "../icons.js?v=20261220d";
+import { esc } from "../util.js?v=20261220d";
+import { crumbs } from "../ui.js?v=20261220d";
 
 const card = (i, extra = "") => `<a class="card tool" href="${i.href}" data-cat="${esc(i.cat || "")}" data-k="${esc(`${i.title} ${i.desc} ${i.keys || ""} ${i.cat || ""}`.toLowerCase())}">
   <span class="ico" aria-hidden="true"></span><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>

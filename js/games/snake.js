@@ -1,5 +1,5 @@
-import { newSnake, step, SIZE } from "./logic.js?v=20261220c";
-import { gameShell, gs, every, listen, onSwipe, dpad } from "./shell.js?v=20261220c";
+import { newSnake, step, SIZE } from "./logic.js?v=20261220d";
+import { gameShell, gs, every, listen, onSwipe, dpad } from "./shell.js?v=20261220d";
 
 const DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 export function snake(root) {

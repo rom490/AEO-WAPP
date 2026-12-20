@@ -1,5 +1,5 @@
-import { shuffle } from "./logic.js?v=20261220c";
-import { gameShell, gs, every, later } from "./shell.js?v=20261220c";
+import { shuffle } from "./logic.js?v=20261220d";
+import { gameShell, gs, every, later } from "./shell.js?v=20261220d";
 
 const SYM = ["★", "♥", "♦", "♣", "♠", "●", "▲", "■"];
 export function memory(root) {

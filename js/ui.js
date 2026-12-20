@@ -1,5 +1,5 @@
-import { esc } from "./util.js?v=20261220c";
-import { store } from "./store.js?v=20261220c";
+import { esc } from "./util.js?v=20261220d";
+import { store } from "./store.js?v=20261220d";
 
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
