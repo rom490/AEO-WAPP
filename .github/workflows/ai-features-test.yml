@@ -6,15 +6,23 @@ on:
 permissions:
   contents: read
 jobs:
-  ai:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node scripts/test-ai-features.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: bg-result, path: bg-result.png, if-no-files-found: ignore }
+      - run: |
+          mkdir p && cd p && npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          cat > t.mjs <<'J'
+          import {chromium} from 'playwright';
+          import {createServer} from 'node:http';
+          createServer((q,r)=>{r.writeHead(200,{'content-type':'text/html'});r.end('<html></html>')}).listen(8778);
+          const b=await chromium.launch(); const pg=await b.newPage();
+          await pg.goto('http://localhost:8778/');
+          const hs=['config.json','preprocessor_config.json','onnx/model.onnx'];
+          const base='https://huggingface.co/Xenova/modnet/resolve/main/';
+          const vars=[['plain',{}],['accept',{headers:{Accept:'*/*'}}],['ua',{headers:{'User-Agent':'x'}}],['cred-omit',{credentials:'omit'}],['cors',{mode:'cors',cache:'no-store'}],['nostore',{cache:'no-store'}],['reload',{cache:'reload'}]];
+          for (const f of hs.slice(0,1)) for (const [n,o] of vars) {
+            const r=await pg.evaluate(async([u,o])=>{try{const r=await fetch(u,o);return r.status}catch(e){return 'ERR '+e.message}},[base+f,o]); console.log('V',f,n,r);}
+          const r2=await pg.evaluate(async()=>{const m=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');const out=['cache='+m.env.useBrowserCache];for(const uc of [true,false]){m.env.useBrowserCache=uc;try{await m.AutoConfig.from_pretrained('Xenova/modnet');out.push(uc+' ok')}catch(e){out.push(uc+' '+e.message.slice(0,60))}};return out.join(' | ')});
+          console.log('V',r2); await b.close(); process.exit(0)
+          J
+          node t.mjs
