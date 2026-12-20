@@ -1,4 +1,4 @@
-import { toolPage } from "../ui.js";
+import { toolPage } from "../ui.js?v=20261220b";
 import { qrcode, stringToBytes } from "../../vendor/qrcode.mjs";
 import { stringToBytes as utf8 } from "../../vendor/qrcode_UTF8.mjs";
 

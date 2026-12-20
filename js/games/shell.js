@@ -1,6 +1,6 @@
-import { esc } from "../util.js";
-import { store } from "../store.js";
-import { crumbs, onLeave, saveBtn } from "../ui.js";
+import { esc } from "../util.js?v=20261220b";
+import { store } from "../store.js?v=20261220b";
+import { crumbs, onLeave, saveBtn } from "../ui.js?v=20261220b";
 
 export const gs = { get: (k, d) => store.get("game." + k, d), set: (k, v) => store.set("game." + k, v) };
 export function gameShell(root, { id, title, desc, cat }) {

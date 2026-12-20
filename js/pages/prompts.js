@@ -1,6 +1,6 @@
-import { loadPrompts, loadFallback } from "../prompts-source.js";
-import { esc } from "../util.js";
-import { crumbs, saveBtn, copyWithToast } from "../ui.js";
+import { loadPrompts, loadFallback } from "../prompts-source.js?v=20261220b";
+import { esc } from "../util.js?v=20261220b";
+import { crumbs, saveBtn, copyWithToast } from "../ui.js?v=20261220b";
 
 export async function promptsPage(root) {
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: "AI", href: "#/ai" }, "Prompt library")}

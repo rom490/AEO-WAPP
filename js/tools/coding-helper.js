@@ -1,5 +1,5 @@
-import { toolPage, bindCopy } from "../ui.js";
-import { esc } from "../util.js";
+import { toolPage, bindCopy } from "../ui.js?v=20261220b";
+import { esc } from "../util.js?v=20261220b";
 
 const LANGS = ["Auto-detect", "JavaScript", "TypeScript", "Python", "Java", "C", "C++", "C#", "PHP", "SQL", "HTML/CSS", "Bash", "Go", "Rust", "Kotlin", "Dart"];
 const MODES = {
