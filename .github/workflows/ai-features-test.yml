@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in https://huggingface.co/Xenova/modnet/resolve/main/config.json https://huggingface.co/api/models/Xenova/modnet https://huggingface.co/onnx-community/BiRefNet_lite/resolve/main/config.json https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json; do echo "== $u"; curl -s -o /dev/null -w "%{http_code}\n" -H "Origin: http://localhost:8777" "$u"; curl -sI -H "Origin: http://localhost:8777" -X GET "$u" | head -8; done
-          curl -s https://huggingface.co/api/models/Xenova/modnet | head -c 1200; echo
-          curl -s https://huggingface.co/api/models/onnx-community/BiRefNet_lite | head -c 800
+          mkdir p && cd p && npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          cat > t.mjs <<'J'
+          import {chromium} from 'playwright';
+          const b=await chromium.launch(); const pg=await b.newPage();
+          await pg.route('http://x.test/',r=>r.fulfill({body:'<html></html>',contentType:'text/html'}));
+          await pg.goto('http://x.test/');
+          const u='https://huggingface.co/Xenova/modnet/resolve/main/config.json';
+          for (const [n,o] of [['plain',{}],['cache-default',{cache:'default'}],['headers',{headers:{'User-Agent':'x'}}],['range',{headers:{Range:'bytes=0-'}}],['head',{method:'HEAD'}]]) {
+            const r=await pg.evaluate(async([u,o])=>{try{const r=await fetch(u,o);return r.status+' '+r.url.slice(0,90)}catch(e){return 'ERR '+e.message}},[u,o]); console.log(n,r);}
+          const r2=await pg.evaluate(async()=>{try{const m=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');const out=[];const o=m.env;out.push(String(o.useBrowserCache)+' '+o.remoteHost);try{const c=await m.AutoConfig.from_pretrained('Xenova/modnet');out.push('cfg ok')}catch(e){out.push('cfg '+e.message)};o.useBrowserCache=false;try{await m.AutoConfig.from_pretrained('Xenova/modnet');out.push('nocache ok')}catch(e){out.push('nocache '+e.message)};return out.join(' | ')}catch(e){return 'IMP '+e.message}});
+          console.log(r2); await b.close();
+          J
+          node t.mjs
