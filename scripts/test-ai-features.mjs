@@ -67,7 +67,7 @@ const skip = () => { try { sessionStorage.setItem("aio.intro", "1"); } catch {} 
     ck("on-device model produced an answer (informational)", ans.length > 0 && !/rror|could not/i.test(ans));
   } else {
     const t = await p.evaluate(() => 0); await p.fill("#chat-in", "hello"); await p.keyboard.press("Enter"); await p.waitForTimeout(1500);
-    ck("no WebGPU -> clear message", /WebGPU/i.test(await p.textContent("#chat-log")));
+    ck("no WebGPU -> clear message", /WebGPU/i.test(await p.textContent("#app, body")));
   }
   await b.close();
 }

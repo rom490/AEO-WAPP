@@ -8,7 +8,7 @@ const MODEL = "Xenova/modnet";
 let tf = null, model = null, processor = null;
 
 async function getModel(say) {
-  if (!tf) { say("Loading the image AI library…"); tf = await import(/* @vite-ignore */ LIB); }
+  if (!tf) { say("Loading the image AI library…"); tf = await import(/* @vite-ignore */ LIB); tf.env.useBrowserCache = false; }
   if (!model) {
     say("Downloading the background-removal model (about 25 MB, first time only)…");
     model = await tf.AutoModel.from_pretrained(MODEL, { dtype: "fp32" });

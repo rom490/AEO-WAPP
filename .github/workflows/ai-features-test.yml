@@ -6,20 +6,15 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  ai:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - run: |
-          mkdir p && cd p && npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
-          cat > t.mjs <<'J'
-          import {chromium} from 'playwright';
-          const b=await chromium.launch(); const pg=await b.newPage();
-          await pg.route('http://x.test/',r=>r.fulfill({body:'<html></html>',contentType:'text/html'}));
-          await pg.goto('http://x.test/');
-          const u='https://huggingface.co/Xenova/modnet/resolve/main/config.json';
-          for (const [n,o] of [['plain',{}],['cache-default',{cache:'default'}],['headers',{headers:{'User-Agent':'x'}}],['range',{headers:{Range:'bytes=0-'}}],['head',{method:'HEAD'}]]) {
-            const r=await pg.evaluate(async([u,o])=>{try{const r=await fetch(u,o);return r.status+' '+r.url.slice(0,90)}catch(e){return 'ERR '+e.message}},[u,o]); console.log(n,r);}
-          const r2=await pg.evaluate(async()=>{try{const m=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');const out=[];const o=m.env;out.push(String(o.useBrowserCache)+' '+o.remoteHost);try{const c=await m.AutoConfig.from_pretrained('Xenova/modnet');out.push('cfg ok')}catch(e){out.push('cfg '+e.message)};o.useBrowserCache=false;try{await m.AutoConfig.from_pretrained('Xenova/modnet');out.push('nocache ok')}catch(e){out.push('nocache '+e.message)};return out.join(' | ')}catch(e){return 'IMP '+e.message}});
-          console.log(r2); await b.close();
-          J
-          node t.mjs
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node scripts/test-ai-features.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bg-result, path: bg-result.png, if-no-files-found: ignore }
