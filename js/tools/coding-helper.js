@@ -1,44 +1,34 @@
 import { toolPage, bindCopy } from "../ui.js";
-import { engineBar, streamInto } from "../ai-ui.js";
-import { stopLocal } from "../ai.js";
 import { esc } from "../util.js";
 
 const LANGS = ["Auto-detect", "JavaScript", "TypeScript", "Python", "Java", "C", "C++", "C#", "PHP", "SQL", "HTML/CSS", "Bash", "Go", "Rust", "Kotlin", "Dart"];
 const MODES = {
-  generate: { label: "Generate code", hint: "Describe what the code should do…", sys: (l) => `You write correct, readable ${l} code. Return working code in one fenced code block, then a short explanation and how to run it. State any assumptions.` },
-  explain: { label: "Explain code", hint: "Paste the code you want explained…", sys: (l) => `You explain ${l} code to a beginner. Give a one-sentence summary, then go through it step by step, then note any bugs or improvements.` },
-  debug: { label: "Debug code", hint: "Paste the broken code, and the error message if you have one…", sys: (l) => `You debug ${l} code. First state the root cause in plain words. Then give the corrected full code in a fenced code block, and list exactly what you changed.` }
+  generate: { label: "Generate code", hint: "Describe what the code should do…", build: (l, q) => `Act as a senior ${l} developer. Write correct, readable, well-commented ${l} code for the task below.\n\nTask:\n${q}\n\nRules:\n- Return the full working code in one code block.\n- Then explain how it works in simple steps and how to run it.\n- State any assumptions you made and ask me if something is unclear.` },
+  explain: { label: "Explain code", hint: "Paste the code you want explained…", build: (l, q) => `Explain this ${l} code to a beginner.\n\nCode:\n${q}\n\nRules:\n- Start with a one-sentence summary of what it does.\n- Then go through it line by line or block by block in plain words.\n- Finish with any bugs, risks or improvements you notice.` },
+  debug: { label: "Debug code", hint: "Paste the broken code, and the error message if you have one…", build: (l, q) => `Find and fix the bug in this ${l} code.\n\nCode and error:\n${q}\n\nRules:\n- First tell me the root cause in plain words.\n- Then give the corrected full code in one code block.\n- List exactly what you changed and why.\n- Tell me how to test that it is fixed.` }
 };
+/* Builds a ready-to-paste prompt. AIO does not run an AI model; paste the prompt into any AI chat. */
 export function codingHelper(root) {
-  const body = toolPage(root, { id: "coding-helper", title: "Coding Helper", desc: "Generate, explain and debug code with real AI. Runs on your device for free, or with your own free Gemini key." });
-  body.innerHTML = `<div id="bar"></div>
-    <div class="row" role="group" aria-label="What do you need">${Object.entries(MODES).map(([k, m]) => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === "generate"}">${m.label}</button>`).join("")}</div>
+  const body = toolPage(root, { id: "coding-helper", title: "Coding Helper", desc: "Build a precise prompt to generate, explain or debug code, then copy it into any AI chat for a much better answer." });
+  body.innerHTML = `<div class="notice info"><p>This tool writes the prompt for you. It does not run an AI itself: copy the result and paste it into the AI chat you like (ChatGPT, Gemini, Claude…).</p></div>
+    <div class="row pad-t" role="group" aria-label="What do you need">${Object.entries(MODES).map(([k, m]) => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k === "generate"}">${m.label}</button>`).join("")}</div>
     <label class="lab" for="ch-lang">Language<select class="input" id="ch-lang">${LANGS.map((l) => `<option>${l}</option>`).join("")}</select></label>
     <label class="lab" for="ch-in">Your request or code<textarea class="field" id="ch-in" style="min-height:180px" spellcheck="false" placeholder="${esc(MODES.generate.hint)}"></textarea></label>
-    <div class="row"><button type="button" class="btn primary" id="ch-run">Generate code</button><button type="button" class="btn danger" id="ch-stop" hidden>Stop</button><button type="button" class="btn" id="ch-copy" disabled>Copy answer</button></div>
+    <div class="row"><button type="button" class="btn primary" id="ch-run">Build prompt</button><button type="button" class="btn" id="ch-copy" disabled>Copy prompt</button></div>
     <p class="msg" id="ch-err" role="alert"></p>
-    <div class="bub bot" id="ch-out" hidden><span class="who">Coding Helper</span><div class="bub-body" id="ch-body" aria-live="polite"></div></div>`;
+    <pre class="ptext" id="ch-body" hidden></pre>`;
   const $ = (s) => body.querySelector(s);
-  const bar = engineBar($("#bar"), { code: true });
-  let m = "generate", last = "", ctl = null;
+  let m = "generate", last = "";
   body.addEventListener("click", (e) => {
     const b = e.target.closest("[data-m]"); if (!b) return; m = b.dataset.m;
     body.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    $("#ch-in").placeholder = MODES[m].hint; $("#ch-run").textContent = MODES[m].label;
+    $("#ch-in").placeholder = MODES[m].hint;
   });
   bindCopy($("#ch-copy"), () => last);
-  $("#ch-stop").addEventListener("click", () => { ctl?.abort(); stopLocal(); });
-  $("#ch-run").addEventListener("click", async () => {
+  $("#ch-run").addEventListener("click", () => {
     const q = $("#ch-in").value.trim(), err = $("#ch-err"); err.textContent = ""; err.className = "msg";
     if (!q) { err.textContent = "Type or paste something first."; err.className = "msg err"; return; }
-    const cfg = bar.config(), lang = $("#ch-lang").value === "Auto-detect" ? "the appropriate programming language" : $("#ch-lang").value;
-    $("#ch-out").hidden = false; const out = $("#ch-body"); out.innerHTML = `<p class="typing">Thinking…</p>`;
-    $("#ch-run").hidden = true; $("#ch-stop").hidden = false; ctl = new AbortController();
-    try {
-      await bar.ready(); out.innerHTML = `<p class="typing">Thinking…</p>`;
-      last = await streamInto(out, { engine: cfg.engine, model: cfg.model, signal: ctl.signal, temperature: 0.3, maxTokens: 1400, messages: [{ role: "system", content: MODES[m].sys(lang) }, { role: "user", content: q.slice(0, cfg.engine === "local" ? 9000 : 100000) }] });
-      $("#ch-copy").disabled = !last;
-    } catch (ex) { out.innerHTML = `<p class="err">${esc(ex.name === "AbortError" ? "Stopped." : ex.message || "Something went wrong.")}</p>`; }
-    finally { $("#ch-run").hidden = false; $("#ch-stop").hidden = true; }
+    const lang = $("#ch-lang").value === "Auto-detect" ? "programming" : $("#ch-lang").value;
+    last = MODES[m].build(lang, q); const out = $("#ch-body"); out.hidden = false; out.textContent = last; $("#ch-copy").disabled = false;
   });
 }

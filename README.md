@@ -12,9 +12,9 @@ No ads, no login, no paid services. See [PLAN.md](PLAN.md) for the architecture.
 - [x] Hosting: GitHub Pages, deployed from `main` (Settings > Pages > Deploy from branch)
 
 ## What works now
-**Tools** (three): QR code generator (PNG download), Image Background Remover (Transformers.js + the Apache-2.0 `Xenova/modnet` model, downloaded on first use; works best on photos of people), and a Coding Helper (generate, explain, debug).
+**Tools** (three): QR code generator (PNG download), Image Background Remover (Transformers.js + the Apache-2.0 `Xenova/modnet` model, downloaded on first use; works best on photos of people), and a Coding Helper that builds a ready-to-paste prompt to generate, explain or debug code.
 
-**AI section**: one Universal AI Assistant (questions, writing, translation, code, learning, PDF/document analysis, image understanding) plus the prompt library. Real AI with no key in the code: either on-device (WebLLM, needs WebGPU) or Google Gemini using the visitor's own free API key, stored only in their browser. A 5-7 s skippable intro plays once per session.
+**AI section**: a prompt library only (search, categories, copy). AIO does not run an AI model; you copy a prompt into any AI chat. A 5-7 s skippable intro plays once per session.
 
 **Learn / Creative**: curated free external resources. Every Learn category has exactly 5 resources (some cards hold two genuine links); Creative has six categories, from `data/learn.json` and `data/creative.json`. AIO does not host courses or issue certificates.
 

@@ -7,7 +7,7 @@ const tools = ITEMS.filter((i) => i.section === "tools");
 const ai = ITEMS.filter((i) => i.section === "ai");
 const games = ITEMS.filter((i) => i.section === "games");
 const CHAPTERS = [
-  ["01", "AI", "#/ai", "#8b5cf6", "#fff", "A real AI assistant for questions, writing, code, PDFs and images, plus ready-made prompts.", "Try Now"],
+  ["01", "AI", "#/ai", "#8b5cf6", "#fff", "Ready-made prompts for writing, study, code and ideas that get better answers from any AI.", "Try Now"],
   ["02", "Tools", "#/tools", "#ff5c3a", "#0a0a0d", "QR codes, image background removal and a coding helper. All in your tab.", "Open Tools"],
   ["03", "Learn", "#/learn", "#f1eee7", "#0d0d11", "Free courses and references, five hand-picked per topic.", "Open Learn"],
   ["04", "Games", "#/games", "#c8f751", "#0a0a0d", "Five small games for a break. Scores stay on your device.", "Play Now"],
@@ -33,8 +33,8 @@ export function home(root) {
       <div class="h-lower">
         <p class="h-say">Everything you reach for, <b>in one</b> place.</p>
         <div class="h-side">
-          <p>A real AI assistant, three useful tools, a prompt library, hand-picked lessons and small games. Free, with no sign-up.</p>
-          <div class="row"><a class="btn primary" href="#/ai/assistant">Try the AI Assistant</a><a class="btn" href="#/tools">Open Tools</a></div>
+          <p>Ready-made AI prompts, three useful tools, a prompt library, hand-picked lessons and small games. Free, with no sign-up.</p>
+          <div class="row"><a class="btn primary" href="#/ai/prompts">Open Prompt Library</a><a class="btn" href="#/tools">Open Tools</a></div>
           <form class="h-search" role="search" onsubmit="return false"><label class="sr" for="q">Search AIO</label><input id="q" type="search" placeholder="Search tools, prompts, games…" autocomplete="off"></form>
           <ul class="results" id="results" aria-live="polite"></ul>
         </div>
@@ -70,7 +70,7 @@ export function home(root) {
       </div>
     </section>
     <nav class="cta" aria-label="Start here">
-      <a href="#/ai/assistant">Ask the AI Assistant <span>Try Now →</span></a>
+      <a href="#/ai/prompts">Get AI Prompts <span>Try Now →</span></a>
       <a href="#/tools">Open the toolbox <span>Open Tools →</span></a>
       <a href="#/games/2048">Beat your 2048 <span>Play Now →</span></a>
     </nav>`;

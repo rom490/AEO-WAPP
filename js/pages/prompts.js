@@ -6,6 +6,7 @@ export async function promptsPage(root) {
   root.innerHTML = `${crumbs({ label: "Home", href: "#/" }, { label: "AI", href: "#/ai" }, "Prompt library")}
     <header class="hero"><span class="eyebrow">AI / Library</span><h1>Prompt <span class="it">library</span></h1><p>Ready-to-use prompts for any AI chat tool. Replace the [BRACKETS] with your details, then copy.</p></header>
     <div class="notice info" id="note"><p>Prompts are text you copy into another tool. AIO itself does not run an AI model.</p></div>
+    <div class="notice"><p><b>Tips for great results:</b> 1) Replace every [BRACKET] with real details. 2) Say who the AI should act as and who the answer is for. 3) Ask for the format you want (steps, table, short summary). 4) If the answer is off, reply with what to change instead of starting over.</p></div>
     <div id="body" class="pad-t"><p class="sr">Loading prompts…</p><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>`;
   const body = root.querySelector("#body");
   let data;

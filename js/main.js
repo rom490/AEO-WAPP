@@ -9,7 +9,6 @@ import { promptsPage } from "./pages/prompts.js";
 import { qrTool } from "./tools/qr.js";
 import { bgRemover } from "./tools/bg-remover.js";
 import { codingHelper } from "./tools/coding-helper.js";
-import { assistantPage } from "./pages/assistant.js";
 import { gamesPage } from "./pages/games.js";
 import { tictactoe } from "./games/tictactoe.js";
 import { memory } from "./games/memory.js";
@@ -46,8 +45,8 @@ window.addEventListener("aio:theme", paintTheme);
 paintTheme();
 
 const TOOLS = { qr: qrTool, "bg-remover": bgRemover, "coding-helper": codingHelper };
-const AI = { assistant: assistantPage, prompts: promptsPage };
-const MOVED = new Set(["word-counter", "case-converter", "json", "password", "units", "formatter", "summarizer", "cleanup"]);
+const AI = { prompts: promptsPage };
+const MOVED = new Set(["word-counter", "case-converter", "json", "password", "units", "formatter", "summarizer", "cleanup", "assistant"]);
 const GAMES = { tictactoe, memory, "2048": g2048, snake, rps };
 const titleOf = (id) => ITEMS.find((i) => i.id === id)?.title;
 const NOT_FOUND = `<div class="hero"><h1>Page not found</h1><p>That page doesn't exist. <a class="ext" href="#/">Go home</a>.</p></div>`;
