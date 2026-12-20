@@ -8,9 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          U=https://rom490.github.io/AEO-WAPP
-          for f in sitemap.xml robots.txt; do echo "=== $f"; curl -sS -i -A "Googlebot/2.1 (+http://www.google.com/bot.html)" "$U/$f" | head -30 | cat -A | cut -c1-160; done
-          echo "=== bytes"; curl -sS "$U/sitemap.xml" | head -c 120 | xxd | head -4
-          echo "=== redirects"; curl -sSIL -o /dev/null -w "%{http_code} final=%{url_effective} redirects=%{num_redirects} ct=%{content_type} size=%{size_download}\n" "$U/sitemap.xml"
-          curl -sS "$U/sitemap.xml" -o s.xml; python3 -c "import xml.dom.minidom as m;d=m.parse('s.xml');print('XML-VALID',d.documentElement.namespaceURI,len(d.getElementsByTagName('url')),'urls')"; head -c3 s.xml | xxd | head -1; file s.xml
-          echo "=== urls"; for u in $(grep -o '<loc>[^<]*' s.xml | sed 's/<loc>//'); do curl -sS -o /dev/null -w "%{http_code} %{content_type} %{num_redirects} $u\n" -A "Googlebot" "$u"; done
+          echo "=== domain-root robots.txt"; curl -sS -i -A "Googlebot" https://rom490.github.io/robots.txt | head -25 | cut -c1-150
+          echo "=== sitemap as Googlebot (full headers + gzip)"; curl -sS -i --compressed -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" https://rom490.github.io/AEO-WAPP/sitemap.xml | cut -c1-200
