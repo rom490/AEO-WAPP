@@ -1,6 +1,8 @@
 name: AI features test
 on:
   workflow_dispatch:
+  push:
+    branches: [probe-ai]
 permissions:
   contents: read
 jobs:
