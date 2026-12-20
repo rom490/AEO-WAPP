@@ -46,3 +46,7 @@ then open http://localhost:8000. (Opening index.html directly will not work, bec
 ## Notes
 - Preferences (theme) are stored in this browser's localStorage only.
 - Never commit secret keys. Only the Supabase *publishable* key will ever appear in `js/config.js`.
+
+## SEO
+
+The app uses `#hash` routes, which search engines treat as a single URL. To make the content discoverable, `node scripts/build-seo.mjs` generates static landing pages (`ai/`, `tools/`, `tools/<tool>/`, `learn/`, `creative/`, `games/`) from the project's own data, each with its own title, description, canonical URL, Open Graph/Twitter tags and JSON-LD, plus `sitemap.xml`. Re-run it after changing the registry or data files. `robots.txt` is included, but crawlers only read robots.txt at the domain root (`rom490.github.io/robots.txt`), which belongs to the user-site repository, so the Sitemap is best submitted in Google Search Console.

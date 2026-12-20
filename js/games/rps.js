@@ -1,5 +1,5 @@
-import { RPS, rpsResult } from "./logic.js?v=20261220d";
-import { gameShell, gs } from "./shell.js?v=20261220d";
+import { RPS, rpsResult } from "./logic.js?v=20261220e";
+import { gameShell, gs } from "./shell.js?v=20261220e";
 
 const ICON = {
   rock: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 30c-2-6 0-12 6-14l3-5c2-3 6-2 7 1 3-2 7 0 7 4 3 0 5 3 5 6 0 8-6 14-14 14-7 0-12-2-14-6z"/></svg>',

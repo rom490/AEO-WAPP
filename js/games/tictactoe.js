@@ -1,5 +1,5 @@
-import { winner, cpuMove } from "./logic.js?v=20261220d";
-import { gameShell, gs, later } from "./shell.js?v=20261220d";
+import { winner, cpuMove } from "./logic.js?v=20261220e";
+import { gameShell, gs, later } from "./shell.js?v=20261220e";
 
 const MODES = [["pvp", "2 players"], ["easy", "Computer: easy"], ["medium", "Computer: medium"]];
 export function tictactoe(root) {

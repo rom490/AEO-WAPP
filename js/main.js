@@ -1,23 +1,23 @@
-import { SECTIONS, ITEMS } from "./registry.js?v=20261220d";
-import { icon } from "./icons.js?v=20261220d";
-import { currentTheme, applyTheme } from "./store.js?v=20261220d";
-import { home } from "./pages/home.js?v=20261220d";
-import { section } from "./pages/section.js?v=20261220d";
-import { profile } from "./pages/profile.js?v=20261220d";
-import { hubPage } from "./pages/hub.js?v=20261220d";
-import { promptsPage } from "./pages/prompts.js?v=20261220d";
-import { qrTool } from "./tools/qr.js?v=20261220d";
-import { bgRemover } from "./tools/bg-remover.js?v=20261220d";
-import { codingHelper } from "./tools/coding-helper.js?v=20261220d";
-import { gamesPage } from "./pages/games.js?v=20261220d";
-import { tictactoe } from "./games/tictactoe.js?v=20261220d";
-import { memory } from "./games/memory.js?v=20261220d";
-import { g2048 } from "./games/g2048.js?v=20261220d";
-import { snake } from "./games/snake.js?v=20261220d";
-import { rps } from "./games/rps.js?v=20261220d";
-import { runLeave } from "./ui.js?v=20261220d";
-import { motion } from "./motion.js?v=20261220d";
-import { intro } from "./intro.js?v=20261220d";
+import { SECTIONS, ITEMS, CREATIVE } from "./registry.js?v=20261220e";
+import { icon } from "./icons.js?v=20261220e";
+import { currentTheme, applyTheme } from "./store.js?v=20261220e";
+import { home } from "./pages/home.js?v=20261220e";
+import { section } from "./pages/section.js?v=20261220e";
+import { profile } from "./pages/profile.js?v=20261220e";
+import { hubPage } from "./pages/hub.js?v=20261220e";
+import { promptsPage } from "./pages/prompts.js?v=20261220e";
+import { qrTool } from "./tools/qr.js?v=20261220e";
+import { bgRemover } from "./tools/bg-remover.js?v=20261220e";
+import { codingHelper } from "./tools/coding-helper.js?v=20261220e";
+import { gamesPage } from "./pages/games.js?v=20261220e";
+import { tictactoe } from "./games/tictactoe.js?v=20261220e";
+import { memory } from "./games/memory.js?v=20261220e";
+import { g2048 } from "./games/g2048.js?v=20261220e";
+import { snake } from "./games/snake.js?v=20261220e";
+import { rps } from "./games/rps.js?v=20261220e";
+import { runLeave } from "./ui.js?v=20261220e";
+import { motion } from "./motion.js?v=20261220e";
+import { intro } from "./intro.js?v=20261220e";
 
 const view = document.getElementById("view");
 const link = (s) => `<a href="${s.href}" data-id="${s.id}">${icon(s.icon)}<span>${s.title}</span></a>`;
@@ -45,6 +45,7 @@ themeBtn.addEventListener("click", () => { applyTheme(currentTheme() === "dark" 
 window.addEventListener("aio:theme", paintTheme);
 paintTheme();
 
+const HOME_DESC = (document.querySelector('meta[name="description"]') || {}).content || "";
 const TOOLS = { qr: qrTool, "bg-remover": bgRemover, "coding-helper": codingHelper };
 const AI = { prompts: promptsPage };
 const MOVED = new Set(["word-counter", "case-converter", "json", "password", "units", "formatter", "summarizer", "cleanup", "assistant"]);
@@ -76,6 +77,7 @@ async function route() {
     view.innerHTML = `<div class="hero"><h1>Something went wrong</h1><p>This page failed to load. <a class="ext" href="#/">Go home</a>.</p></div>`;
   }
   document.title = title;
+  { const md = document.querySelector('meta[name="description"]'); const sd = SECTIONS.find((x) => x.id === active); if (md) md.content = (a === "creative" ? CREATIVE.blurb : (sd && sd.blurb)) || HOME_DESC; }
   const prevSec = document.body.dataset.sec;
   document.body.dataset.sec = a === "creative" ? "learn" : active;
   if (booted && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const c = document.getElementById("curtain"); document.getElementById("curtain-label").textContent = (SECTIONS.find((x) => x.id === active) || {}).title || "AIO"; c.classList.remove("go"); void c.offsetWidth; c.classList.add("go"); }

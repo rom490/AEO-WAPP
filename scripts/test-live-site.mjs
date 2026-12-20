@@ -106,6 +106,21 @@ ck("Live 2048: keyboard moves tiles", before !== (await page.$$eval(".t", (t) =>
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 ck("no horizontal overflow at 390px", overflow <= 1, `overflow ${overflow}`);
 ck("no console/page errors", errors.length === 0, errors.join(" | ").slice(0, 200));
+
+{ // SEO: static HTML as a crawler sees it (no JavaScript), sitemap, robots, canonical URLs, structured data
+  const get = async (path) => { const r = await fetch(SITE + path); return { status: r.status, text: await r.text() }; };
+  const home = await get("");
+  ck("home HTML has the Search Console tag exactly once", (home.text.match(/name="google-site-verification"/g) || []).length === 1 && home.text.includes("qcpiw3DgBm-Q2EPkDKVpVcb6PoiLlaS93bSNkMam6ns"));
+  ck("home has canonical, og:image, twitter card and JSON-LD", home.text.includes(`rel="canonical" href="${SITE}"`) && home.text.includes("og:image") && home.text.includes("twitter:card") && home.text.includes("application/ld+json"));
+  const sm = await get("sitemap.xml"); const locs = [...sm.text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  ck("sitemap.xml is served and lists pages", sm.status === 200 && locs.length >= 9, String(locs.length));
+  const rb = await get("robots.txt"); ck("robots.txt is served and points to the sitemap", rb.status === 200 && rb.text.includes("Sitemap:"));
+  for (const u of locs.filter((u) => u !== SITE)) {
+    const pg = await get(u.replace(SITE, "")), t = pg.text;
+    ck(`landing page OK: ${u.replace(SITE, "/")}`, pg.status === 200 && /<title>[^<]{10,}/.test(t) && t.includes(`rel="canonical" href="${u}"`) && (t.match(/<h1/g) || []).length === 1 && t.includes('name="description"') && t.includes("og:image"));
+  }
+  ck("og image is served", (await fetch(SITE + "assets/img/og-aio.png")).status === 200);
+}
 await browser.close();
 console.log(`\n${pass}/${pass + fail} checks passed`);
 process.exit(fail ? 1 : 0);

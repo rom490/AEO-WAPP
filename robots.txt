@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rom490.github.io/AEO-WAPP/sitemap.xml

@@ -1,9 +1,9 @@
-import { ITEMS } from "../registry.js?v=20261220d";
-import { esc } from "../util.js?v=20261220d";
-import { icon } from "../icons.js?v=20261220d";
-import { ART } from "../games/art.js?v=20261220d";
-import { gs } from "../games/shell.js?v=20261220d";
-import { crumbs } from "../ui.js?v=20261220d";
+import { ITEMS } from "../registry.js?v=20261220e";
+import { esc } from "../util.js?v=20261220e";
+import { icon } from "../icons.js?v=20261220e";
+import { ART } from "../games/art.js?v=20261220e";
+import { gs } from "../games/shell.js?v=20261220e";
+import { crumbs } from "../ui.js?v=20261220e";
 
 const FEATURED = "2048";
 const CATS = ["All", "Classic", "Puzzle", "Arcade", "Quick"];
