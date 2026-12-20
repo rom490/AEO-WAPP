@@ -6,15 +6,10 @@ import { section } from "./pages/section.js";
 import { profile } from "./pages/profile.js";
 import { hubPage } from "./pages/hub.js";
 import { promptsPage } from "./pages/prompts.js";
-import { wordCounter } from "./tools/word-counter.js";
-import { caseConverter } from "./tools/case-converter.js";
-import { jsonTool } from "./tools/json-tool.js";
 import { qrTool } from "./tools/qr.js";
-import { passwordTool } from "./tools/password.js";
-import { unitsTool } from "./tools/units.js";
-import { formatter } from "./tools/formatter.js";
-import { summarizerPage } from "./tools/summarizer.js";
-import { cleanupPage } from "./tools/cleanup.js";
+import { bgRemover } from "./tools/bg-remover.js";
+import { codingHelper } from "./tools/coding-helper.js";
+import { assistantPage } from "./pages/assistant.js";
 import { gamesPage } from "./pages/games.js";
 import { tictactoe } from "./games/tictactoe.js";
 import { memory } from "./games/memory.js";
@@ -22,6 +17,7 @@ import { g2048 } from "./games/g2048.js";
 import { snake } from "./games/snake.js";
 import { rps } from "./games/rps.js";
 import { runLeave } from "./ui.js";
+import { intro } from "./intro.js";
 
 const view = document.getElementById("view");
 const link = (s) => `<a href="${s.href}" data-id="${s.id}">${icon(s.icon)}<span>${s.title}</span></a>`;
@@ -49,8 +45,9 @@ themeBtn.addEventListener("click", () => { applyTheme(currentTheme() === "dark" 
 window.addEventListener("aio:theme", paintTheme);
 paintTheme();
 
-const TOOLS = { "word-counter": wordCounter, "case-converter": caseConverter, json: jsonTool, qr: qrTool, password: passwordTool, units: unitsTool, formatter };
-const AI = { prompts: promptsPage, summarizer: summarizerPage, cleanup: cleanupPage };
+const TOOLS = { qr: qrTool, "bg-remover": bgRemover, "coding-helper": codingHelper };
+const AI = { assistant: assistantPage, prompts: promptsPage };
+const MOVED = new Set(["word-counter", "case-converter", "json", "password", "units", "formatter", "summarizer", "cleanup"]);
 const GAMES = { tictactoe, memory, "2048": g2048, snake, rps };
 const titleOf = (id) => ITEMS.find((i) => i.id === id)?.title;
 const NOT_FOUND = `<div class="hero"><h1>Page not found</h1><p>That page doesn't exist. <a class="ext" href="#/">Go home</a>.</p></div>`;
@@ -65,6 +62,7 @@ async function route() {
     if (a === "") home(view);
     else if (a === "search") { home(view); view.querySelector("#q")?.focus(); }
     else if (a === "tools" && !b) { section(view, "tools"); active = "tools"; title = "Tools · AIO"; }
+    else if ((a === "tools" || a === "ai") && MOVED.has(b)) { location.replace(a === "tools" ? "#/tools" : "#/ai"); return; }
     else if (a === "tools" && TOOLS[b]) { TOOLS[b](view); active = "tools"; title = `${titleOf(b)} · AIO`; }
     else if (a === "ai" && !b) { section(view, "ai"); active = "ai"; title = "AI · AIO"; }
     else if (a === "ai" && AI[b]) { await AI[b](view); active = "ai"; title = `${titleOf(b)} · AIO`; }
@@ -98,3 +96,4 @@ function initReveal(root) {
 }
 window.addEventListener("hashchange", route);
 route();
+intro();

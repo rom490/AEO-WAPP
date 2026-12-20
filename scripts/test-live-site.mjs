@@ -6,6 +6,7 @@ let pass = 0, fail = 0;
 const ck = (name, ok, extra = "") => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"} ${name}${extra ? "  " + extra : ""}`); };
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, permissions: ["clipboard-read", "clipboard-write"] });
+await ctx.addInitScript(() => { try { sessionStorage.setItem("aio.intro", "1"); } catch {} });
 const page = await ctx.newPage();
 const errors = [], writes = [];
 page.on("pageerror", (e) => errors.push(String(e)));
@@ -14,6 +15,16 @@ page.on("request", (r) => { if (r.url().includes("supabase.co") && r.method() !=
 const sb = [];
 page.on("response", (r) => r.url().includes("supabase.co") && sb.push(r.status()));
 
+{ // intro shows once per session on a fresh visit
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 800 } }), p2 = await c2.newPage();
+  await p2.goto(SITE, { waitUntil: "load" }); await p2.waitForTimeout(600);
+  ck("intro shows on first visit", (await p2.locator("#intro").count()) === 1 && (await p2.locator("#intro-skip").isVisible()));
+  await p2.click("#intro-skip"); await p2.waitForTimeout(800);
+  ck("Skip Intro closes it", (await p2.locator("#intro").count()) === 0);
+  await p2.reload({ waitUntil: "load" }); await p2.waitForTimeout(600);
+  ck("intro not repeated in the same session", (await p2.locator("#intro").count()) === 0);
+  await c2.close();
+}
 await page.goto(SITE + "#/ai/prompts", { waitUntil: "networkidle" });
 await page.waitForSelector("#list .item", { timeout: 20000 });
 const note = (await page.textContent("#note")) || "";
